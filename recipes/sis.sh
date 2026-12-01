@@ -6,10 +6,10 @@
 # (pdk tools/make_sis.py --data-only): the compiled skin, no shell, no fonts. The fonts (Fira Sans, SIL OFL) are in the Phorepoc images' ROM; a
 # SIS that put them in \resource\fonts could not be removed again (the font store keeps every file of that folder open), so this package leaves
 # them out and the theme falls back to the system font. Needs the ghcr.io/phorepoc/base host tools (akn_skin_desc_compiler, mifconv) and the S60
-# palette (ThirdPartyBitmap.pal from the Symbian source the build has).
+# palette (ThirdPartyBitmap.pal from the Symbian source the build has). Data only: the arm64 and x64 packages are the x32 one.
 set -eu
 ARCH=${PHOREPOC_ARCH:-arm}
-case "$ARCH" in arm) AFL=--arm;; x32) AFL=;; *) echo "ARCH must be arm or x32 (got $ARCH)"; exit 1;; esac
+case "$ARCH" in arm) AFL=--arm;; x32|arm64|x64) AFL=;; *) echo "ARCH must be arm, x32, arm64 or x64 (got $ARCH)"; exit 1;; esac
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 PHE_PALETTE=${PHE_PALETTE:-${PHOREPOC_SYMBIAN:-}/symbian-2010/oss.FCL.sf.mw.uitools/uitools_pub/third_party_bitmap_palette_api/inc/ThirdPartyBitmap.pal}
 [ -f "$PHE_PALETTE" ] || { echo "no ThirdPartyBitmap.pal at $PHE_PALETTE (set PHE_PALETTE)"; exit 1; }
