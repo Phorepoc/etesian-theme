@@ -40,7 +40,7 @@ def main():
         return "COLORTABLE IID=%s\n%sEND\n" % (iid, "".join(out))
     txt = re.sub(r"COLORTABLE IID=(\w+)\n((?:\s*RGB=0x[0-9a-fA-F]+\n)+)END\n", table, txt)
     txt = txt.replace("// Etesian Dark -- a Phorepoc skin", "// Etesian (Hybrid) -- a Phorepoc skin").replace("tools/gen_descriptor.py; edit that", "tools/gen_hybrid.py from etesian-dark.txt; edit that")
-    txt = txt.replace("UID 0xE7016B31", "UID 0xE7016B33").replace('NAME 1 "Etesian"', 'NAME 1 "Etesian"')
+    txt = txt.replace("UID 0xE7016B31", "UID 0xE7016B33").replace('NAME 1 "Etesian Dark"', 'NAME 1 "Etesian"')
     txt = txt.replace("qsn_bg_screen.svg", "qsn_bg_screen_light.svg")
     sys.stdout.buffer.write(("﻿" + txt.replace("\n", "\r\n")).encode("utf-16-le"))
 
