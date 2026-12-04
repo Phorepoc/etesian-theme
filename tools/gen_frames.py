@@ -26,8 +26,8 @@ CHROME = {   # the bottom bar and its buttons, popups: dark in both skins (guide
     # soft keys: flat labels on the bar, a button only while pressed (no boxed buttons on a dark phone)
     # the buttons cover the whole bar (the home screen draws no bar item behind them), so they ARE the bar: one opaque band (the values of
     # band with square corners and no rim, the same on every screen; the bar items below are transparent so nothing stacks
-    "SkButton": dict(lit("161616", "161616", ho=0.0, fo=1.0, ro=0.0), band=dict(stops=((0, "60605B"), (0.37, "4C4C47"), (0.70, "3F3F3A"), (1, "3A3A35")), hi=0.25)), "SkButtonPressed": dict(PRESSED, band=dict(stops=((0, "355CA6"), (1, "4D8DCA")), hi=0.25)),
-    "SkButtonCenter": dict(lit("161616", "161616", ho=0.0, fo=1.0, ro=0.0), band=dict(stops=((0, "60605B"), (0.37, "4C4C47"), (0.70, "3F3F3A"), (1, "3A3A35")), hi=0.25)), "SkButtonCenterPressed": dict(PRESSED, band=dict(stops=((0, "355CA6"), (1, "4D8DCA")), hi=0.25)),
+    "SkButton": dict(lit("161616", "161616", ho=0.0, fo=1.0, ro=0.0), band=dict(stops=((0, "60605B"), (0.37, "4C4C47"), (0.70, "3F3F3A"), (1, "3A3A35")), hi=0.25, op=0.6)), "SkButtonPressed": dict(PRESSED, band=dict(stops=((0, "355CA6"), (1, "4D8DCA")), hi=0.25)),
+    "SkButtonCenter": dict(lit("161616", "161616", ho=0.0, fo=1.0, ro=0.0), band=dict(stops=((0, "60605B"), (0.37, "4C4C47"), (0.70, "3F3F3A"), (1, "3A3A35")), hi=0.25, op=0.6)), "SkButtonCenterPressed": dict(PRESSED, band=dict(stops=((0, "355CA6"), (1, "4D8DCA")), hi=0.25)),
     "FnButtonNormal": lit("2A2A2A", "505050"), "FnButtonPressed": PRESSED, "FnButtonInactive": lit("1C1C1C", "343434", ho=0.05, fo=0.8, ro=0.8),
     "TbButton": lit("2A2A2A", "505050"), "TbButtonPressed": PRESSED, "TbButtonInactive": lit("1C1C1C", "343434", ho=0.05, fo=0.8, ro=0.8), "TbButtonMode": lit("1B3C70", ACC, ho=0.10),
     "Popup": lit("1A1A1A", "3A3A3A", ho=0.10, fo=0.96), "PopupHeading": lit("262626", "3A3A3A", ho=0.14), "PopupSub": lit("202020", "3A3A3A", ho=0.08),
@@ -104,13 +104,13 @@ def piece(name, st):
         gid = "g" + name
         grad = ('<defs><linearGradient id="%s" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="%g">' % (gid, S)
                 + "".join('<stop offset="%g" stop-color="#%s"/>' % (o, c) for o, c in b["stops"]) + '</linearGradient></defs>'
-                + '<rect x="0" y="0" width="%g" height="%g" fill="url(#%s)"/>' % (S, S, gid))
+                + '<rect x="0" y="0" width="%g" height="%g" fill="url(#%s)" fill-opacity="%g"/>' % (S, S, gid, b.get("op", 1.0)))
         # the top and bottom pieces are a few pixels high: a whole gradient in each drew light and dark stripes along the bar's
         # edges. They take the gradient's end colours; the sides and the centre stretch to the same height and carry the one gradient
         if name in ("t", "tl", "tr"):
-            return rect(0, 0, S, S, b["stops"][0][1], 1.0)
+            return rect(0, 0, S, S, b["stops"][0][1], b.get("op", 1.0))
         if name in ("b", "bl", "br"):
-            return rect(0, 0, S, S, b["stops"][-1][1], 1.0)
+            return rect(0, 0, S, S, b["stops"][-1][1], b.get("op", 1.0))
         return grad
     if name == "tl": return corner(False, False, st)
     if name == "tr": return corner(True, False, st)
