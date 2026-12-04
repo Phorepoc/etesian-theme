@@ -485,7 +485,17 @@ CRYSTAL = {"browser": ("browser", ("#32B6D0", "#155392")), "calendar": ("date", 
            # the menu's Internet folder: the browser's globe on the folder colour
            "folder_internet": ("browser", tile_colours("#F2B111")), "folder_apps": ("package_applications", tile_colours("#F2B111")),
            "videos": ("player_play", ("#9A2BD0", "#4A0A86")), "gallery": ("kview", ("#8B01D5", "#3A019D")),
-           "images": ("kview", ("#8B01D5", "#3A019D"))}
+           "images": ("kview", ("#8B01D5", "#3A019D")),
+           "calculator": ("calc", tile_colours("#ED9507")), "files": ("folder", tile_colours("#F2B111")),
+           "folder": ("folder", tile_colours("#F2B111")), "help": ("help", tile_colours("#4591FF")),
+           "about": ("info", "light"), "bluetooth": ("kdebluetooth", "light"),
+           "terminal": ("konsole", tile_colours("#2B2B2E")), "shell": ("konsole", tile_colours("#1C51AF")),
+           "connections": ("wifi", tile_colours("#2EA8C7")), "wlan": ("wifi", tile_colours("#2EA8C7")),
+           "eggtimer": ("kalarm", tile_colours("#ED9507")), "profiles": ("kmix", tile_colours("#3D890C")),
+           "speeddial": ("bookmark", tile_colours("#1C51AF")), "recorder": ("krec", tile_colours("#DA201E")),
+           "podcasts": ("remote", "light"), "radio": ("remote", tile_colours("#F77219")),
+           "pebble": ("ksmiletris", tile_colours("#F77219")), "logs": ("toggle_log", tile_colours("#3D890C")),
+           "newmessage": ("kedit", tile_colours("#09A7CC"))}
 
 
 def crystal_icon(frag, tile):
