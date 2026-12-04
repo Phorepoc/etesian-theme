@@ -494,7 +494,7 @@ CRYSTAL = {"browser": ("browser", ("#32B6D0", "#155392")), "calendar": ("date", 
            "eggtimer": ("kalarm", tile_colours("#ED9507")), "profiles": ("kmix", tile_colours("#3D890C")),
            "speeddial": ("bookmark", tile_colours("#1C51AF")), "recorder": ("krec", tile_colours("#DA201E")),
            "podcasts": ("remote", "light"), "radio": ("remote", tile_colours("#F77219")),
-           "pebble": ("ksmiletris", tile_colours("#F77219")), "logs": ("toggle_log", tile_colours("#3D890C")),
+           "pebble": ("ksmiletris", tile_colours("#1C51AF")), "logs": ("toggle_log", tile_colours("#3D890C")),
            "newmessage": ("kedit", tile_colours("#09A7CC"))}
 
 
