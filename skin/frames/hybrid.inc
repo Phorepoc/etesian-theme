@@ -10,6 +10,7 @@ FRAME IID=QgnFrSctrlSkButton
 	c16 frames/chrome_skbutton_r.svg SOFTMASK STRETCH
 	c16 frames/chrome_skbutton_c.svg SOFTMASK STRETCH
 END
+BITMAP IID=QgnFrSctrlSkButtonCenter c16 frames/chrome_skbutton_c.svg SOFTMASK STRETCH
 FRAME IID=QgnFrSctrlSkButtonPressed
 	c16 frames/chrome_skbuttonpressed_tl.svg SOFTMASK
 	c16 frames/chrome_skbuttonpressed_tr.svg SOFTMASK
@@ -21,28 +22,7 @@ FRAME IID=QgnFrSctrlSkButtonPressed
 	c16 frames/chrome_skbuttonpressed_r.svg SOFTMASK STRETCH
 	c16 frames/chrome_skbuttonpressed_c.svg SOFTMASK STRETCH
 END
-FRAME IID=QgnFrSctrlSkButtonCenter
-	c16 frames/chrome_skbuttoncenter_tl.svg SOFTMASK
-	c16 frames/chrome_skbuttoncenter_tr.svg SOFTMASK
-	c16 frames/chrome_skbuttoncenter_bl.svg SOFTMASK
-	c16 frames/chrome_skbuttoncenter_br.svg SOFTMASK
-	c16 frames/chrome_skbuttoncenter_t.svg SOFTMASK STRETCH
-	c16 frames/chrome_skbuttoncenter_b.svg SOFTMASK STRETCH
-	c16 frames/chrome_skbuttoncenter_l.svg SOFTMASK STRETCH
-	c16 frames/chrome_skbuttoncenter_r.svg SOFTMASK STRETCH
-	c16 frames/chrome_skbuttoncenter_c.svg SOFTMASK STRETCH
-END
-FRAME IID=QgnFrSctrlSkButtonCenterPressed
-	c16 frames/chrome_skbuttoncenterpressed_tl.svg SOFTMASK
-	c16 frames/chrome_skbuttoncenterpressed_tr.svg SOFTMASK
-	c16 frames/chrome_skbuttoncenterpressed_bl.svg SOFTMASK
-	c16 frames/chrome_skbuttoncenterpressed_br.svg SOFTMASK
-	c16 frames/chrome_skbuttoncenterpressed_t.svg SOFTMASK STRETCH
-	c16 frames/chrome_skbuttoncenterpressed_b.svg SOFTMASK STRETCH
-	c16 frames/chrome_skbuttoncenterpressed_l.svg SOFTMASK STRETCH
-	c16 frames/chrome_skbuttoncenterpressed_r.svg SOFTMASK STRETCH
-	c16 frames/chrome_skbuttoncenterpressed_c.svg SOFTMASK STRETCH
-END
+BITMAP IID=QgnFrSctrlSkButtonCenterPressed c16 frames/chrome_skbuttonpressed_c.svg SOFTMASK STRETCH
 FRAME IID=QsnFrFunctionButtonNormal
 	c16 frames/chrome_fnbuttonnormal_tl.svg SOFTMASK
 	c16 frames/chrome_fnbuttonnormal_tr.svg SOFTMASK
@@ -317,18 +297,6 @@ FRAME IID=QsnFrSetOptFoc
 	c16 frames/chrome_setoptfoc_l.svg SOFTMASK STRETCH
 	c16 frames/chrome_setoptfoc_r.svg SOFTMASK STRETCH
 	c16 frames/chrome_setoptfoc_c.svg SOFTMASK STRETCH
-END
-SCALABLEITEM IID=QsnBgAreaControl INPUT=none OUTPUT=0/RGBA
-	EFFECT UID=0x101F8748 INPUTA=none INPUTB=none OUTPUT=0/RGBA
-			BMP f c16 frames/bar.svg SOFTMASK
-			INT ms 0
-		END
-END
-SCALABLEITEM IID=QsnBgAreaControlIdle INPUT=none OUTPUT=0/RGBA
-	EFFECT UID=0x101F8748 INPUTA=none INPUTB=none OUTPUT=0/RGBA
-			BMP f c16 frames/bar.svg SOFTMASK
-			INT ms 0
-		END
 END
 SCALABLEITEM IID=QsnBgAreaControlMp INPUT=none OUTPUT=0/RGBA
 	EFFECT UID=0x101F8748 INPUTA=none INPUTB=none OUTPUT=0/RGBA

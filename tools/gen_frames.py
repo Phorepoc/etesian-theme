@@ -23,7 +23,11 @@ def lit(fill, rim, hi="FFFFFF", ho=0.16, fo=1.0, ro=1.0):
     return dict(fill=fill, fo=fo, rim=rim, ro=ro, hi=hi, ho=ho)
 PRESSED = lit("1B3C70", ACC, ho=0.10)
 CHROME = {   # the bottom bar and its buttons, popups: dark in both skins (guide 20-phone: chrome and popups are "always inverted")
-    "SkButton": lit("2A2A2A", "505050"), "SkButtonPressed": PRESSED, "SkButtonCenter": lit("2A2A2A", "505050"), "SkButtonCenterPressed": PRESSED,
+    # soft keys: flat labels on the bar, a button only while pressed (no boxed buttons on a dark phone)
+    # the buttons cover the whole bar (the home screen draws no bar item behind them), so they ARE the bar: one opaque band (the values of
+    # band with square corners and no rim, the same on every screen; the bar items below are transparent so nothing stacks
+    "SkButton": dict(lit("161616", "161616", ho=0.0, fo=1.0, ro=0.0), band=dict(stops=((0, "60605B"), (0.37, "4C4C47"), (0.70, "3F3F3A"), (1, "3A3A35")), hi=0.25)), "SkButtonPressed": dict(PRESSED, band=dict(stops=((0, "355CA6"), (1, "4D8DCA")), hi=0.25)),
+    "SkButtonCenter": dict(lit("161616", "161616", ho=0.0, fo=1.0, ro=0.0), band=dict(stops=((0, "60605B"), (0.37, "4C4C47"), (0.70, "3F3F3A"), (1, "3A3A35")), hi=0.25)), "SkButtonCenterPressed": dict(PRESSED, band=dict(stops=((0, "355CA6"), (1, "4D8DCA")), hi=0.25)),
     "FnButtonNormal": lit("2A2A2A", "505050"), "FnButtonPressed": PRESSED, "FnButtonInactive": lit("1C1C1C", "343434", ho=0.05, fo=0.8, ro=0.8),
     "TbButton": lit("2A2A2A", "505050"), "TbButtonPressed": PRESSED, "TbButtonInactive": lit("1C1C1C", "343434", ho=0.05, fo=0.8, ro=0.8), "TbButtonMode": lit("1B3C70", ACC, ho=0.10),
     "Popup": lit("1A1A1A", "3A3A3A", ho=0.10, fo=0.96), "PopupHeading": lit("262626", "3A3A3A", ho=0.14), "PopupSub": lit("202020", "3A3A3A", ho=0.08),
@@ -46,7 +50,8 @@ CONTENT_LIGHT = {   # content surfaces on the Hybrid skin (light content, dark c
 # the skin frame item -> our family. Group 1 (the bar): SkButton*, FnButton*, Tb*; group 2: Button*, List, Grid, Input; group 3: Popup*, Notepad, SetOptFoc
 FRAMES = [
     ("QgnFrSctrlSkButton", "SkButton"), ("QgnFrSctrlSkButtonPressed", "SkButtonPressed"),
-    ("QgnFrSctrlSkButtonCenter", "SkButtonCenter"), ("QgnFrSctrlSkButtonCenterPressed", "SkButtonCenterPressed"),
+    # QgnFrSctrlSkButtonCenter(+Pressed) are the centre parts of the two frames above (base + 9), not frames of their own
+    # (the default skin defines them as single images); a frame of their own drew the app soft keys with empty centres
     ("QsnFrFunctionButtonNormal", "FnButtonNormal"), ("QsnFrFunctionButtonPressed", "FnButtonPressed"), ("QsnFrFunctionButtonInactive", "FnButtonInactive"),
     ("QsnFrButtonTb", "TbButton"), ("QsnFrButtonTbPressed", "TbButtonPressed"), ("QsnFrButtonTbInactive", "TbButtonInactive"), ("QsnFrButtonTbMode", "TbButtonMode"),
     ("QsnFrButtonNormal", "Button"), ("QsnFrButtonPressed", "ButtonPressed"), ("QsnFrButtonInactive", "ButtonInactive"), ("QsnFrButtonHighlight", "ButtonHighlight"),
@@ -58,8 +63,9 @@ FRAMES = [
 ]
 
 # bar backgrounds: scalable items, a translucent dark bar with a lighter top edge
-BARS = ["QsnBgAreaControl", "QsnBgAreaControlIdle", "QsnBgAreaControlMp", "QsnBgAreaControlPopup"]
-BAR = dict(fill="141414", fo=0.88, edge="3A3A3A", eo=1.0)
+# QsnBgAreaControl and QsnBgAreaControlIdle are empty items in the descriptor, as in the reference themes (ClearBlack II, DarkForest)
+BARS = ["QsnBgAreaControlMp", "QsnBgAreaControlPopup"]
+BAR = dict(fill="0C0C0C", fo=1.0, edge="FFFFFF", eo=0.22)	# the bar outside the home screen: opaque near-black with the lit top edge (nothing draws under it there)
 
 
 def svg(body):
@@ -88,6 +94,24 @@ def corner(flip_x, flip_y, st):
 def piece(name, st):
     f, fo, r, ro = st["fill"], st["fo"], st["rim"], st["ro"]
     base = rect(0, 0, S, S, f, fo)
+    if st.get("band"):
+        # the lit band (the soft-key bar): the top pieces carry a light line and the lighter top shade, the rest fades to near-black --
+        # the guide's lit top edge, as on its icons and surfaces
+        b = st["band"]
+        # the platform default skin's soft-key frame values: an OPAQUE vertical gradient
+        # (b["stops"]); gradients in
+        # userSpaceOnUse units (the only form the skin encoder keeps)
+        gid = "g" + name
+        grad = ('<defs><linearGradient id="%s" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="%g">' % (gid, S)
+                + "".join('<stop offset="%g" stop-color="#%s"/>' % (o, c) for o, c in b["stops"]) + '</linearGradient></defs>'
+                + '<rect x="0" y="0" width="%g" height="%g" fill="url(#%s)"/>' % (S, S, gid))
+        # the top and bottom pieces are a few pixels high: a whole gradient in each drew light and dark stripes along the bar's
+        # edges. They take the gradient's end colours; the sides and the centre stretch to the same height and carry the one gradient
+        if name in ("t", "tl", "tr"):
+            return rect(0, 0, S, S, b["stops"][0][1], 1.0)
+        if name in ("b", "bl", "br"):
+            return rect(0, 0, S, S, b["stops"][-1][1], 1.0)
+        return grad
     if name == "tl": return corner(False, False, st)
     if name == "tr": return corner(True, False, st)
     if name == "bl": return corner(False, True, st)
@@ -99,6 +123,7 @@ def piece(name, st):
     return base                                       # c
 
 
+CENTRES = {"QgnFrSctrlSkButton": "QgnFrSctrlSkButtonCenter", "QgnFrSctrlSkButtonPressed": "QgnFrSctrlSkButtonCenterPressed"}
 ORDER = ["tl", "tr", "bl", "br", "t", "b", "l", "r", "c"]
 
 
@@ -121,6 +146,10 @@ def main():
                 lines.append(chr(9) + "c16 %s SOFTMASK%s" % (fn, " STRETCH" if p in ("t", "b", "l", "r", "c") else ""))   # sides and centre stretch to the area (ClearBlack II: Stretch|NBC)
             lines.append("END")
             inc.append(nl.join(lines))
+            if iid in CENTRES:
+                # the separate centre item the soft keys draw with (DrawFrame(.., frameID, centerID)): a single image, the frame's own centre
+                # piece -- as the default skin defines it; without it the stock centre shows through
+                inc.append("BITMAP IID=%s c16 frames/%s_%s_c.svg SOFTMASK STRETCH" % (CENTRES[iid], mode if fam in content else "chrome", fam.lower()))
         body = rect(0, 0, S, S, BAR["fill"], BAR["fo"]) + rect(0, 0, S, 1, BAR["edge"], BAR["eo"])
         open(os.path.join(OUT, "bar.svg"), "w", newline=nl).write(svg(body))
         t = chr(9)
