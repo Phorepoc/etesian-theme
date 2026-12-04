@@ -9,8 +9,30 @@ import os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKIN = os.path.join(HERE, "..", "skin")
 def which(n): return shutil.which(n) or os.path.join("/opt/symbian-hosttools", n)
+def svg_problems(root):
+    """Every SVG of the skin against what renders on the phone. A skin item whose SVG fails to render reaches the apps as a
+    dead bitmap (the home screen was panicked by WSERV, panic 7, over an icon with <text>), so such an SVG fails the build.
+    Not rendered by the phone's SVG-T engine: text (no font guarantee), filters, clip paths, masks, embedded images, and
+    gradients in objectBoundingBox units (encoded flat); gradients need gradientUnits="userSpaceOnUse"."""
+    bad = []
+    for d, _, files in os.walk(root):
+        for f in files:
+            if not f.endswith(".svg"): continue
+            p = os.path.join(d, f)
+            s = open(p, encoding="utf-8", errors="replace").read()
+            for tag in ("<text", "<filter", "<clipPath", "<mask", "<image", "<foreignObject"):
+                if tag in s: bad.append("%s: %s>" % (os.path.relpath(p, root), tag))
+            for g in re.findall(r"<(?:linear|radial)Gradient\b[^>]*>", s):
+                if 'gradientUnits="userSpaceOnUse"' not in g: bad.append("%s: a gradient without gradientUnits=\"userSpaceOnUse\"" % os.path.relpath(p, root))
+    return bad
+
+
 def main(name, out):
     os.makedirs(out, exist_ok=True)
+    bad = svg_problems(SKIN)
+    if bad:
+        print("SVGs the phone cannot render (fix them; the skin is not built):\n  " + "\n  ".join(bad))
+        return 1
     tmp = tempfile.mkdtemp(); stage = os.path.join(tmp, "src"); shutil.copytree(SKIN, stage)
     # the application icons of the theme: an APPICON block per application UID of skin/icons/mapping.txt (guide: SDCReader.cpp ParseAppIcon,
     # "APPICON UID=<app uid>" then one bitmap source per line, "c16 <file>.svg SOFTMASK"); the item is EAknsMajorAppIcon / <uid>, what
@@ -48,6 +70,9 @@ def main(name, out):
                        cwd=stage, capture_output=True, text=True, errors="replace")
     print("mifconv rc", r.returncode)
     print("\n".join(l for l in (r.stdout + r.stderr).splitlines() if not l.startswith("Loading") and "Error deleting" not in l)[-2500:])
+    if r.returncode:
+        print("mifconv failed: the skin is not built")
+        return 1
     for ext in (".mif", ".mbm"):
         if os.path.isfile(os.path.join(tmp, name + ext)): shutil.copy(os.path.join(tmp, name + ext), out)
     ok = os.path.isfile(os.path.join(out, name + ".mif"))
