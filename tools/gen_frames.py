@@ -23,7 +23,9 @@ def lit(fill, rim, hi="FFFFFF", ho=0.16, fo=1.0, ro=1.0):
     return dict(fill=fill, fo=fo, rim=rim, ro=ro, hi=hi, ho=ho)
 PRESSED = lit("1B3C70", ACC, ho=0.10)
 CHROME = {   # the bottom bar and its buttons, popups: dark in both skins (guide 20-phone: chrome and popups are "always inverted")
-    "SkButton": lit("2A2A2A", "505050"), "SkButtonPressed": PRESSED, "SkButtonCenter": lit("2A2A2A", "505050"), "SkButtonCenterPressed": PRESSED,
+    # soft keys: flat labels on the bar, a button only while pressed (no boxed buttons on a dark phone)
+    "SkButton": lit("141414", "141414", ho=0.0, fo=0.0, ro=0.0), "SkButtonPressed": PRESSED,
+    "SkButtonCenter": lit("141414", "141414", ho=0.0, fo=0.0, ro=0.0), "SkButtonCenterPressed": PRESSED,
     "FnButtonNormal": lit("2A2A2A", "505050"), "FnButtonPressed": PRESSED, "FnButtonInactive": lit("1C1C1C", "343434", ho=0.05, fo=0.8, ro=0.8),
     "TbButton": lit("2A2A2A", "505050"), "TbButtonPressed": PRESSED, "TbButtonInactive": lit("1C1C1C", "343434", ho=0.05, fo=0.8, ro=0.8), "TbButtonMode": lit("1B3C70", ACC, ho=0.10),
     "Popup": lit("1A1A1A", "3A3A3A", ho=0.10, fo=0.96), "PopupHeading": lit("262626", "3A3A3A", ho=0.14), "PopupSub": lit("202020", "3A3A3A", ho=0.08),

@@ -63,3 +63,6 @@ fills its gaps from the Evolve Plus icon pack by fravaccaro (https://openrepos.n
 are in skin/icons/n9ish/ with their file names mapped in tools/import_png_icons.py (the application UID of each is in skin/icons/mapping.txt).
 The icons are GPL-3.0 parts of an AGPL-3.0-only work, which the two licences allow to be combined (GPL-3.0 section 13 / AGPL-3.0 section 13).
 The remaining 15 application icons are Phorepoc's own drawings in the same style and size (tools/gen_n9_style_icons.py, sources in skin/icons/own/, AGPL-3.0-only).
+
+skin/wallpapers/etesian-aurora.bmp: the "Etesian Aurora" wallpaper of etesian-ui (os/src/etesianhome/data/wallpapers, drawn by its
+tools/gen_wallpapers.py; AGPL-3.0-only, an original work of the Phorepoc project), scaled to 360 x 640.

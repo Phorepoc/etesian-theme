@@ -51,6 +51,8 @@ STRING IID=PropertyListSeparatorLines "false"
 def bg(iid, f):
     return ('SCALABLEITEM IID=%s INPUT=none OUTPUT=0/RGB\n\tEFFECT UID=0x101F8748 INPUTA=none INPUTB=none OUTPUT=0/RGBA\n'
             '\t\t\tBMP f c16 %s SOFTMASK\n\t\t\tINT ms 0\n\t\tEND\nEND\n' % (iid, f))
-FOOTER = '\n' + ''.join([bg('QsnBgScreen', 'qsn_bg_screen.svg'), bg('QsnBgScreenMp', 'qsn_bg_screen.svg')]
+# QsnBgScreenIdle: the home screen's wallpaper, full-bleed under translucent bars (etesian-ui's "Etesian Aurora", 360 x 640)
+IDLE = 'BITMAP IID=QsnBgScreenIdle c24 wallpapers/etesian-aurora.bmp STRETCH\n\n'
+FOOTER = '\n' + ''.join([bg('QsnBgScreen', 'qsn_bg_screen.svg'), bg('QsnBgScreenMp', 'qsn_bg_screen.svg'), IDLE]
     + [bg(i, 'qsn_bg_area_status.svg') for i in ('QsnBgAreaStaconRt', 'QsnBgAreaStaconLt', 'QsnBgAreaStaconLb', 'QsnBgAreaStaconRb')])
 main(sys.argv[1])
