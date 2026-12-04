@@ -55,7 +55,7 @@ def bg(iid, f):
 IDLE = 'BITMAP IID=QsnBgScreenIdle c24 wallpapers/etesian-aurora.bmp STRETCH\n\n'
 # the navi stripe under an application's title (the stock grey band): black. As a plain BITMAP -- the same item as a scalable
 # SVG item drew white over the title area (b3736-b3739)
-IDLE += ''.join('BITMAP IID=%s c24 wallpapers/black.bmp STRETCH\n\n' % i for i in ('QsnBgNavipaneSolid', 'QsnBgNavipaneWipe'))
+# (the bar backgrounds -- navi, control, stacon -- are empty items, as in the reference themes: see skin/etesian-dark.txt)
 # every other screen (the app menu, apps): the same wallpaper at 40 % brightness
 # (scalable items: the app menu asks for QsnBgScreen as one and ignores a plain BITMAP -- it drew white)
 DIM = ''.join(('SCALABLEITEM IID=%s INPUT=none OUTPUT=0/RGB\n\tEFFECT UID=0x101F8748 INPUTA=none INPUTB=none OUTPUT=0/RGBA\n'
@@ -70,5 +70,5 @@ FOLDERS += ''.join('BITMAP IID=%s c16 icons/%s.svg SOFTMASK\n\n' % (i, f)
 FOLDERS += ''.join('BITMAP IID=QgnFrwidgetScut%s c16 icons/%s.svg SOFTMASK\n\n' % (i, f) for i, f in (
     ('NewMessage', 'newmessage'), ('Call', 'scut_call'), ('Settings', 'scut_settings'), ('Feed', 'scut_feed'), ('Refresh', 'scut_refresh')))
 FOOTER = '\n' + ''.join([DIM, IDLE, FOLDERS]
-    + [bg(i, 'qsn_bg_area_status.svg') for i in ('QsnBgAreaStaconRt', 'QsnBgAreaStaconLt', 'QsnBgAreaStaconLb', 'QsnBgAreaStaconRb')])
+    )
 main(sys.argv[1])

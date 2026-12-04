@@ -318,29 +318,6 @@ FRAME IID=QsnFrSetOptFoc
 	c16 frames/chrome_setoptfoc_r.svg SOFTMASK STRETCH
 	c16 frames/chrome_setoptfoc_c.svg SOFTMASK STRETCH
 END
-FRAME IID=QsnFrStatusFlat
-	c16 frames/chrome_statusflat_tl.svg SOFTMASK
-	c16 frames/chrome_statusflat_tr.svg SOFTMASK
-	c16 frames/chrome_statusflat_bl.svg SOFTMASK
-	c16 frames/chrome_statusflat_br.svg SOFTMASK
-	c16 frames/chrome_statusflat_t.svg SOFTMASK STRETCH
-	c16 frames/chrome_statusflat_b.svg SOFTMASK STRETCH
-	c16 frames/chrome_statusflat_l.svg SOFTMASK STRETCH
-	c16 frames/chrome_statusflat_r.svg SOFTMASK STRETCH
-	c16 frames/chrome_statusflat_c.svg SOFTMASK STRETCH
-END
-SCALABLEITEM IID=QsnBgAreaControl INPUT=none OUTPUT=0/RGBA
-	EFFECT UID=0x101F8748 INPUTA=none INPUTB=none OUTPUT=0/RGBA
-			BMP f c16 frames/bar.svg SOFTMASK
-			INT ms 0
-		END
-END
-SCALABLEITEM IID=QsnBgAreaControlIdle INPUT=none OUTPUT=0/RGBA
-	EFFECT UID=0x101F8748 INPUTA=none INPUTB=none OUTPUT=0/RGBA
-			BMP f c16 frames/bar.svg SOFTMASK
-			INT ms 0
-		END
-END
 SCALABLEITEM IID=QsnBgAreaControlMp INPUT=none OUTPUT=0/RGBA
 	EFFECT UID=0x101F8748 INPUTA=none INPUTB=none OUTPUT=0/RGBA
 			BMP f c16 frames/bar.svg SOFTMASK

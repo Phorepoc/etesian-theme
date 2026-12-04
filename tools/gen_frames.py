@@ -24,16 +24,14 @@ def lit(fill, rim, hi="FFFFFF", ho=0.16, fo=1.0, ro=1.0):
 PRESSED = lit("1B3C70", ACC, ho=0.10)
 CHROME = {   # the bottom bar and its buttons, popups: dark in both skins (guide 20-phone: chrome and popups are "always inverted")
     # soft keys: flat labels on the bar, a button only while pressed (no boxed buttons on a dark phone)
-    # the buttons cover the whole bar (the home screen draws no bar item behind them), so they ARE the bar: one translucent near-black
+    # the buttons cover the whole bar (the home screen draws no bar item behind them), so they ARE the bar: one opaque band (the values of
     # band with square corners and no rim, the same on every screen; the bar items below are transparent so nothing stacks
-    "SkButton": dict(lit("161616", "161616", ho=0.0, fo=1.0, ro=0.0), band=dict(top="2E2E30", bottom="0C0C0C", hi=0.22)), "SkButtonPressed": dict(PRESSED, band=dict(top="2B5AA6", bottom="12305E", hi=0.30)),
-    "SkButtonCenter": dict(lit("161616", "161616", ho=0.0, fo=1.0, ro=0.0), band=dict(top="2E2E30", bottom="0C0C0C", hi=0.22)), "SkButtonCenterPressed": dict(PRESSED, band=dict(top="2B5AA6", bottom="12305E", hi=0.30)),
+    "SkButton": dict(lit("161616", "161616", ho=0.0, fo=1.0, ro=0.0), band=dict(stops=((0, "60605B"), (0.37, "4C4C47"), (0.70, "3F3F3A"), (1, "3A3A35")), hi=0.25)), "SkButtonPressed": dict(PRESSED, band=dict(stops=((0, "355CA6"), (1, "4D8DCA")), hi=0.25)),
+    "SkButtonCenter": dict(lit("161616", "161616", ho=0.0, fo=1.0, ro=0.0), band=dict(stops=((0, "60605B"), (0.37, "4C4C47"), (0.70, "3F3F3A"), (1, "3A3A35")), hi=0.25)), "SkButtonCenterPressed": dict(PRESSED, band=dict(stops=((0, "355CA6"), (1, "4D8DCA")), hi=0.25)),
     "FnButtonNormal": lit("2A2A2A", "505050"), "FnButtonPressed": PRESSED, "FnButtonInactive": lit("1C1C1C", "343434", ho=0.05, fo=0.8, ro=0.8),
     "TbButton": lit("2A2A2A", "505050"), "TbButtonPressed": PRESSED, "TbButtonInactive": lit("1C1C1C", "343434", ho=0.05, fo=0.8, ro=0.8), "TbButtonMode": lit("1B3C70", ACC, ho=0.10),
     "Popup": lit("1A1A1A", "3A3A3A", ho=0.10, fo=0.96), "PopupHeading": lit("262626", "3A3A3A", ho=0.14), "PopupSub": lit("202020", "3A3A3A", ho=0.08),
     "PopupPreview": lit("1A1A1A", "505050", ho=0.10, fo=0.96), "SetOptFoc": lit("1B3C70", ACC, ho=0.0, fo=0.6, ro=0.9),
-    # the status bar (the flat status pane's frame, under the title, the clock and the indicators): one solid black band
-    "StatusFlat": dict(lit("000000", "000000", ho=0.0, fo=1.0, ro=0.0), band=dict(top="000000", bottom="000000", hi=0.0)),
 }
 CONTENT_DARK = {   # content surfaces on the dark skin
     "Button": lit("2A2A2A", "505050"), "ButtonPressed": PRESSED, "ButtonInactive": lit("1C1C1C", "343434", ho=0.05, fo=0.8, ro=0.8), "ButtonHighlight": lit("1B3C70", ACC, ho=0.10),
@@ -61,11 +59,11 @@ FRAMES = [
     ("QsnFrInput", "Input"), ("QsnFrInputCharPreview", "InputCharPreview"),
     ("QsnFrPopup", "Popup"), ("QsnFrPopupHeading", "PopupHeading"), ("QsnFrPopupSub", "PopupSub"), ("QsnFrPopupPreview", "PopupPreview"),
     ("QsnFrNotepad", "Notepad"), ("QsnFrSetOptFoc", "SetOptFoc"),
-    ("QsnFrStatusFlat", "StatusFlat"),
 ]
 
 # bar backgrounds: scalable items, a translucent dark bar with a lighter top edge
-BARS = ["QsnBgAreaControl", "QsnBgAreaControlIdle", "QsnBgAreaControlMp", "QsnBgAreaControlPopup"]
+# QsnBgAreaControl and QsnBgAreaControlIdle are empty items in the descriptor, as in the reference themes (ClearBlack II, DarkForest)
+BARS = ["QsnBgAreaControlMp", "QsnBgAreaControlPopup"]
 BAR = dict(fill="0C0C0C", fo=1.0, edge="FFFFFF", eo=0.22)	# the bar outside the home screen: opaque near-black with the lit top edge (nothing draws under it there)
 
 
@@ -99,11 +97,18 @@ def piece(name, st):
         # the lit band (the soft-key bar): the top pieces carry a light line and the lighter top shade, the rest fades to near-black --
         # the guide's lit top edge, as on its icons and surfaces
         b = st["band"]
+        # the platform default skin's soft-key frame values: an OPAQUE vertical gradient
+        # (b["stops"]), a white top line at 25 %, a black line along the bottom edge (Evolve: a 90 % -> 0 shadow); gradients in
+        # userSpaceOnUse units (the only form the skin encoder keeps)
+        gid = "g" + name
+        grad = ('<defs><linearGradient id="%s" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="%g">' % (gid, S)
+                + "".join('<stop offset="%g" stop-color="#%s"/>' % (o, c) for o, c in b["stops"]) + '</linearGradient></defs>'
+                + '<rect x="0" y="0" width="%g" height="%g" fill="url(#%s)"/>' % (S, S, gid))
         if name in ("t", "tl", "tr"):
-            return (rect(0, 0, S, S, b["top"], fo) + rect(0, 0, S, 1.2, "FFFFFF", b["hi"])
-                    + rect(0, 1.2, S, 1, "FFFFFF", b["hi"] * 0.35))
-        # one solid fill (a gradient drew magenta and 8 stacked bands drew white in the app menu)
-        return rect(0, 0, S, S, b["bottom"], fo)
+            return grad + rect(0, 0, S, 1, "FFFFFF", b["hi"])
+        if name in ("b", "bl", "br"):
+            return grad + rect(0, S - 1, S, 1, "000000", 0.9)
+        return grad
     if name == "tl": return corner(False, False, st)
     if name == "tr": return corner(True, False, st)
     if name == "bl": return corner(False, True, st)
