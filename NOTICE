@@ -8,14 +8,14 @@ terms as the upstream Etesian Design Language, https://github.com/Etesian-design
 from which this work's design, tokens, colours and icon glyphs are derived.
 
 Fira Sans (fonts/), Copyright 2012-2016 The Mozilla Foundation, Telefonica S.A., SIL Open Font License 1.1, unmodified (LICENSES/OFL-1.1.txt).
-Crystal Project icons by Everaldo Coelho (http://www.everaldo.com), licensed LGPL (the upstream README names no
-version), via https://github.com/niko-yanev/crystal-project: the objects of skin/icons/crystal/ (traced to SVG from the
+Crystal Project icons by Everaldo Coelho (http://www.everaldo.com), licensed LGPL; the upstream README names no
+version, so they are used under LGPL-2.1 (LICENSES/LGPL-2.1.txt), as that licence's section 14 permits; via https://github.com/niko-yanev/crystal-project: the objects of skin/icons/crystal/ (traced to SVG from the
 128 px PNGs; Bluetooth, chat and play redrawn after them) and of the icons built from them (browser, calendar, clock,
 settings, notes, folder_games, themes, messages, contacts, phone, music, camera, email, folder_internet, folder_apps,
 videos, gallery, images, search, calculator, files, folder, help, about, bluetooth, terminal, shell, connections, wlan,
 eggtimer, profiles, speeddial, recorder, podcasts, radio, pebble, logs, newmessage, voicemail, simservices, scut_call,
 scut_settings, scut_feed, scut_refresh). These
-parts stay under the LGPL, not the AGPL above.
+parts stay under LGPL-2.1, not the AGPL above.
 The skin descriptor's table layout follows the Symbian skin format (2010 Symbian Foundation release, EPL-1.0); no artwork from it is used.
 No Nokia fonts, icons or artwork are included.
 
