@@ -495,7 +495,10 @@ CRYSTAL = {"browser": ("browser", ("#32B6D0", "#155392")), "calendar": ("date", 
            "speeddial": ("bookmark", tile_colours("#1C51AF")), "recorder": ("krec", tile_colours("#DA201E")),
            "podcasts": ("remote", "light"), "radio": ("remote", tile_colours("#F77219")),
            "pebble": ("ksmiletris", tile_colours("#1C51AF")), "logs": ("toggle_log", tile_colours("#3D890C")),
-           "newmessage": ("kedit", tile_colours("#09A7CC"))}
+           "newmessage": ("kedit", tile_colours("#09A7CC")),
+           "scut_refresh": ("reload", "light"), "scut_call": ("linphone", ("#99D300", "#409700")),
+           "scut_settings": ("kcmsystem", ("#717171", "#2F2F2F")), "scut_feed": ("remote", "light"),
+           "voicemail": ("voice-support", tile_colours("#09A7CC")), "simservices": ("kcmprocessor", tile_colours("#EF5500"))}
 
 
 def crystal_icon(frag, tile):
