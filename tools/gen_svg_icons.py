@@ -479,14 +479,20 @@ CRYSTAL = {"browser": ("browser", ("#32B6D0", "#155392")), "calendar": ("date", 
            "folder_games": ("package_games", ("#60AD00", "#336500")), "themes": ("kcoloredit", ("#8B01D5", "#3A019D")),
            "messages": ("chat", ("#28ACE2", "#1148B9")), "contacts": ("kaddressbook", ("#259EDC", "#1046B5")),
            "phone": ("linphone", ("#99D300", "#409700")), "music": ("mp3", ("#DA14D9", "#A809A7")),
-           "search": ("kfind", ("#A0A0A0", "#4F4F4F"))}
+           "search": ("kfind", ("#A0A0A0", "#4F4F4F")),
+           # camera: camera_mount without its green "mounted" dot and without the brand-like lettering on the body
+           "camera": ("camera", ("#5A5D62", "#24262A")), "email": ("mail", ("#0089D2", "#004BAA")),
+           # the menu's Internet folder: the browser's globe on the folder colour
+           "folder_internet": ("browser", tile_colours("#F2B111")), "folder_apps": ("package_applications", tile_colours("#F2B111")),
+           "videos": ("player_play", ("#9A2BD0", "#4A0A86")), "gallery": ("kview", ("#8B01D5", "#3A019D")),
+           "images": ("kview", ("#8B01D5", "#3A019D"))}
 
 
 def crystal_icon(frag, tile):
     body = open(os.path.join(OUT, "crystal", frag + ".svgfrag")).read()
     k, off = 0.70, S * 0.15
     # one soft contact shadow: stacked ellipses under the object (no copies of the traced object: they cost the icon server)
-    sh = "".join('<ellipse cx="%.2f" cy="%.2f" rx="%.2f" ry="%.2f" fill="#000000" fill-opacity="0.07"/>' % (C, S * 0.83, S * (0.30 - 0.03 * i), S * (0.05 - 0.008 * i))
+    sh = "".join('<ellipse cx="%.2f" cy="%.2f" rx="%.2f" ry="%.2f" fill="#000000" fill-opacity="0.035"/>' % (C, S * 0.80, S * (0.26 - 0.03 * i), S * (0.035 - 0.006 * i))
                  for i in range(4))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny" '
             'width="%d" height="%d" viewBox="0 0 %d %d">\n%s%s<g transform="translate(%.2f %.2f) scale(%g)">%s</g>\n</svg>\n'
