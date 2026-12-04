@@ -3,7 +3,7 @@
 The Etesian design language (the N9's look, re-envisioned) as a standard S60 theme for Symbian^3 and Phorepoc OS: dark colours, its own
 application icons and the Fira Sans typeface.
 
-- `skin/` two skins: `etesian.txt` = "Etesian" (UID E7016B33, made by `tools/gen_hybrid.py`) and `etesian-dark.txt` = "Etesian Dark" (UID E7016B31): both the dark palette, as on the N9, the backgrounds, `icons/` the application, folder and shortcut icons, all scalable SVG drawings of Phorepoc's own (`tools/gen_svg_icons.py`)
+- `skin/` two skins: `etesian.txt` = "Etesian" (UID E7016B33, made by `tools/gen_hybrid.py`) and `etesian-dark.txt` = "Etesian Dark" (UID E7016B31): both the dark palette, as on the N9, the backgrounds, `icons/` the application, folder and shortcut icons, all scalable SVG (`tools/gen_svg_icons.py`): Phorepoc's own tile and lighting with, on most of them, an object from the Crystal Project icon set (LGPL, see NOTICE; `icons/crystal/`)
   (SVG, `mapping.txt` = application UID to icon).
 - `fonts/` Fira Sans Light, Regular and Bold, unmodified, with the SIL OFL.
 - `tools/build_skin.py` compiles the skin with the pdk toolchain (`akn_skin_desc_compiler`, `mifconv`) into `.skn`, `.mif` and `.mbm`.
