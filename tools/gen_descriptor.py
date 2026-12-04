@@ -53,6 +53,9 @@ def bg(iid, f):
             '\t\t\tBMP f c16 %s SOFTMASK\n\t\t\tINT ms 0\n\t\tEND\nEND\n' % (iid, f))
 # QsnBgScreenIdle: the home screen's wallpaper, full-bleed under translucent bars (etesian-ui's "Etesian Aurora", 360 x 640)
 IDLE = 'BITMAP IID=QsnBgScreenIdle c24 wallpapers/etesian-aurora.bmp STRETCH\n\n'
+# the navi stripe under an application's title (the stock grey band): black. As a plain BITMAP -- the same item as a scalable
+# SVG item drew white over the title area (b3736-b3739)
+IDLE += ''.join('BITMAP IID=%s c24 wallpapers/black.bmp STRETCH\n\n' % i for i in ('QsnBgNavipaneSolid', 'QsnBgNavipaneWipe'))
 # every other screen (the app menu, apps): the same wallpaper at 40 % brightness
 # (scalable items: the app menu asks for QsnBgScreen as one and ignores a plain BITMAP -- it drew white)
 DIM = ''.join(('SCALABLEITEM IID=%s INPUT=none OUTPUT=0/RGB\n\tEFFECT UID=0x101F8748 INPUTA=none INPUTB=none OUTPUT=0/RGBA\n'

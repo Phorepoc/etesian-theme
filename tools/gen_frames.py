@@ -32,6 +32,8 @@ CHROME = {   # the bottom bar and its buttons, popups: dark in both skins (guide
     "TbButton": lit("2A2A2A", "505050"), "TbButtonPressed": PRESSED, "TbButtonInactive": lit("1C1C1C", "343434", ho=0.05, fo=0.8, ro=0.8), "TbButtonMode": lit("1B3C70", ACC, ho=0.10),
     "Popup": lit("1A1A1A", "3A3A3A", ho=0.10, fo=0.96), "PopupHeading": lit("262626", "3A3A3A", ho=0.14), "PopupSub": lit("202020", "3A3A3A", ho=0.08),
     "PopupPreview": lit("1A1A1A", "505050", ho=0.10, fo=0.96), "SetOptFoc": lit("1B3C70", ACC, ho=0.0, fo=0.6, ro=0.9),
+    # the status bar (the flat status pane's frame, under the title, the clock and the indicators): one solid black band
+    "StatusFlat": dict(lit("000000", "000000", ho=0.0, fo=1.0, ro=0.0), band=dict(top="000000", bottom="000000", hi=0.0)),
 }
 CONTENT_DARK = {   # content surfaces on the dark skin
     "Button": lit("2A2A2A", "505050"), "ButtonPressed": PRESSED, "ButtonInactive": lit("1C1C1C", "343434", ho=0.05, fo=0.8, ro=0.8), "ButtonHighlight": lit("1B3C70", ACC, ho=0.10),
@@ -59,6 +61,7 @@ FRAMES = [
     ("QsnFrInput", "Input"), ("QsnFrInputCharPreview", "InputCharPreview"),
     ("QsnFrPopup", "Popup"), ("QsnFrPopupHeading", "PopupHeading"), ("QsnFrPopupSub", "PopupSub"), ("QsnFrPopupPreview", "PopupPreview"),
     ("QsnFrNotepad", "Notepad"), ("QsnFrSetOptFoc", "SetOptFoc"),
+    ("QsnFrStatusFlat", "StatusFlat"),
 ]
 
 # bar backgrounds: scalable items, a translucent dark bar with a lighter top edge
