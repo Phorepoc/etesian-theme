@@ -50,7 +50,8 @@ CONTENT_LIGHT = {   # content surfaces on the Hybrid skin (light content, dark c
 # the skin frame item -> our family. Group 1 (the bar): SkButton*, FnButton*, Tb*; group 2: Button*, List, Grid, Input; group 3: Popup*, Notepad, SetOptFoc
 FRAMES = [
     ("QgnFrSctrlSkButton", "SkButton"), ("QgnFrSctrlSkButtonPressed", "SkButtonPressed"),
-    ("QgnFrSctrlSkButtonCenter", "SkButtonCenter"), ("QgnFrSctrlSkButtonCenterPressed", "SkButtonCenterPressed"),
+    # QgnFrSctrlSkButtonCenter(+Pressed) are the centre parts of the two frames above (base + 9), not frames of their own
+    # (the default skin defines them as single images); a frame of their own drew the app soft keys with empty centres
     ("QsnFrFunctionButtonNormal", "FnButtonNormal"), ("QsnFrFunctionButtonPressed", "FnButtonPressed"), ("QsnFrFunctionButtonInactive", "FnButtonInactive"),
     ("QsnFrButtonTb", "TbButton"), ("QsnFrButtonTbPressed", "TbButtonPressed"), ("QsnFrButtonTbInactive", "TbButtonInactive"), ("QsnFrButtonTbMode", "TbButtonMode"),
     ("QsnFrButtonNormal", "Button"), ("QsnFrButtonPressed", "ButtonPressed"), ("QsnFrButtonInactive", "ButtonInactive"), ("QsnFrButtonHighlight", "ButtonHighlight"),
@@ -120,6 +121,7 @@ def piece(name, st):
     return base                                       # c
 
 
+CENTRES = {"QgnFrSctrlSkButton": "QgnFrSctrlSkButtonCenter", "QgnFrSctrlSkButtonPressed": "QgnFrSctrlSkButtonCenterPressed"}
 ORDER = ["tl", "tr", "bl", "br", "t", "b", "l", "r", "c"]
 
 
@@ -142,6 +144,10 @@ def main():
                 lines.append(chr(9) + "c16 %s SOFTMASK%s" % (fn, " STRETCH" if p in ("t", "b", "l", "r", "c") else ""))   # sides and centre stretch to the area (ClearBlack II: Stretch|NBC)
             lines.append("END")
             inc.append(nl.join(lines))
+            if iid in CENTRES:
+                # the separate centre item the soft keys draw with (DrawFrame(.., frameID, centerID)): a single image, the frame's own centre
+                # piece -- as the default skin defines it; without it the stock centre shows through
+                inc.append("BITMAP IID=%s c16 frames/%s_%s_c.svg SOFTMASK STRETCH" % (CENTRES[iid], mode if fam in content else "chrome", fam.lower()))
         body = rect(0, 0, S, S, BAR["fill"], BAR["fo"]) + rect(0, 0, S, 1, BAR["edge"], BAR["eo"])
         open(os.path.join(OUT, "bar.svg"), "w", newline=nl).write(svg(body))
         t = chr(9)
