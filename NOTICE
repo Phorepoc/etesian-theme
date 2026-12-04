@@ -64,9 +64,9 @@ Those are separate agreements; they do not change the terms above for anyone who
 
 # Application icons
 
-Every application, folder and shortcut icon of the theme is a scalable (SVG) drawing of Phorepoc's own, written by
-tools/gen_svg_icons.py (AGPL-3.0-only). Earlier releases carried bitmap icons from the n9ish icon pack (GPL-3.0); they were removed
-on 2026-12-04 and no part of them remains in the theme.
+Every application, folder and shortcut icon of the theme is a scalable (SVG) drawing written by tools/gen_svg_icons.py
+(AGPL-3.0-only): Phorepoc's own tile and lighting, and on most icons an object from the Crystal Project set (LGPL-2.1,
+see above).
 
 skin/wallpapers/etesian-aurora.bmp: the "Etesian Aurora" wallpaper of etesian-ui (os/src/etesianhome/data/wallpapers, drawn by its
 tools/gen_wallpapers.py; AGPL-3.0-only, an original work of the Phorepoc project), scaled to 360 x 640.
