@@ -307,6 +307,148 @@ def g_grid():
 def g_globe_small(): return g_globe()
 
 
+# ---- objects: glyphs with their own colours and shading (the N9-era look: the object fills the tile, lit from the top) ----
+# Our own drawings. The tile palette pairs below were measured (top / bottom colour of each tile), the shapes are drawn here.
+def lg(gid, p0, p1, stops):
+    """a linear gradient in user space between two 100-grid points; stops = [(offset, colour[, opacity])]"""
+    (x1, y1), (x2, y2) = P(*p0), P(*p1)
+    s = "".join('<stop offset="%g" stop-color="%s"%s/>' % (st[0], st[1], ' stop-opacity="%g"' % st[2] if len(st) > 2 else "") for st in stops)
+    return ('<defs><linearGradient id="%s" gradientUnits="userSpaceOnUse" x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f">%s</linearGradient></defs>'
+            % (gid, x1, y1, x2, y2, s))
+
+
+def rg(gid, c, r, stops, f=None):
+    (cx, cy), (fx, fy) = P(*c), P(*(f or c))
+    s = "".join('<stop offset="%g" stop-color="%s"%s/>' % (st[0], st[1], ' stop-opacity="%g"' % st[2] if len(st) > 2 else "") for st in stops)
+    return ('<defs><radialGradient id="%s" gradientUnits="userSpaceOnUse" cx="%.2f" cy="%.2f" r="%.2f" fx="%.2f" fy="%.2f">%s</radialGradient></defs>'
+            % (gid, cx, cy, X(r), fx, fy, s))
+
+
+def fill(frag, f, op=None):
+    return frag.replace('fill="{F}"', 'fill="%s"%s' % (f, ' fill-opacity="%g"' % op if op is not None else ""))
+
+
+def soft_shadow(frag, dy=2.2, steps=4, op=0.10):
+    """a contact shadow under an object: copies of its outline, darker, stepped down (SVG Tiny has no blur)"""
+    return "".join('<g transform="translate(0 %.2f)">%s</g>' % (X(dy) * (i + 1) / steps, fill(frag, "#000000", op)) for i in range(steps))
+
+
+def o_globe():
+    sphere = circ(*P(50, 50), X(33))
+    land = ("M%.2f,%.2f C%.2f,%.2f %.2f,%.2f %.2f,%.2f C%.2f,%.2f %.2f,%.2f %.2f,%.2f C%.2f,%.2f %.2f,%.2f %.2f,%.2f Z" % (
+        *P(30, 30), *P(38, 22), *P(52, 24), *P(52, 32), *P(54, 40), *P(44, 44), *P(46, 54), *P(46, 64), *P(36, 66), *P(32, 56))
+        + " M%.2f,%.2f C%.2f,%.2f %.2f,%.2f %.2f,%.2f C%.2f,%.2f %.2f,%.2f %.2f,%.2f C%.2f,%.2f %.2f,%.2f %.2f,%.2f Z" % (
+        *P(58, 26), *P(68, 26), *P(80, 36), *P(80, 48), *P(76, 56), *P(66, 50), *P(64, 58), *P(58, 52), *P(64, 44), *P(56, 38))
+        + " M%.2f,%.2f C%.2f,%.2f %.2f,%.2f %.2f,%.2f C%.2f,%.2f %.2f,%.2f %.2f,%.2f Z" % (
+        *P(58, 66), *P(66, 62), *P(74, 66), *P(70, 74), *P(64, 80), *P(56, 76), *P(58, 66)))
+    return (soft_shadow(sphere) + rg("gs", (40, 36), 40, [(0, "#3FC6E8"), (0.6, "#1676B8"), (1, "#0B3F7A")], f=(38, 32))
+            + fill(sphere, "url(#gs)")
+            + lg("gl", (50, 20), (50, 80), [(0, "#FFFFFF"), (1, "#D8E2E8")])
+            + '<path d="%s" fill="url(#gl)"/>' % land
+            + lg("gh", (50, 17), (50, 52), [(0, "#FFFFFF", 0.55), (1, "#FFFFFF", 0.0)])
+            + '<ellipse cx="%.2f" cy="%.2f" rx="%.2f" ry="%.2f" fill="url(#gh)"/>' % (*P(50, 34), X(24), X(16)))
+
+
+def bez(p0, p1, p2, p3, n=10):
+    return [tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t ** 2 * c + t ** 3 * d for a, b, c, d in zip(p0, p1, p2, p3))
+            for t in (i / n for i in range(1, n + 1))]
+
+
+def o_person():
+    """a head-and-shoulders bust that fills the lower tile, cut by the squircle (polygon clipped to the tile: no clipPath in SVG Tiny)"""
+    pts = [P(50, 15)]
+    pts += bez(P(50, 15), P(63, 15), P(67, 28), P(65, 42))       # right of the head
+    pts += bez(P(65, 42), P(63, 54), P(59, 59), P(60, 64))       # jaw -> neck
+    pts += bez(P(60, 64), P(74, 70), P(92, 74), P(100, 88))      # right shoulder
+    pts += [P(100, 102), P(0, 102)]
+    pts += bez(P(0, 88), P(8, 74), P(26, 70), P(40, 64))         # left shoulder
+    pts += bez(P(40, 64), P(41, 59), P(37, 54), P(35, 42))
+    pts += bez(P(35, 42), P(33, 28), P(37, 15), P(50, 15))
+    bust = poly(clip_convex(pts[::-1] if False else pts, TILE))
+    return lg("gp", (50, 15), (50, 100), [(0, "#FBF8F2"), (0.55, "#E9E3DA"), (1, "#C9C2B8")]) + fill(bust, "url(#gp)")
+
+
+def o_calendar_page():
+    """the page fills the tile: orange header with two binder rings, the day in big orange numerals, a turned corner"""
+    band = clip_convex(TILE, [(0, 0), (S, 0), (S, P(0, 30)[1]), (0, P(0, 30)[1])])
+    digits = (polyline([P(24, 54), P(33, 46), P(33, 82)], X(10))
+              + polyline([P(46, 52), P(53, 45), P(65, 45), P(71, 52), P(68, 62), P(46, 82), P(76, 82)], X(10)))
+    curl = '<path d="M%.2f,%.2f L%.2f,%.2f L%.2f,%.2f Z" fill="{F}"/>' % (*P(98, 74), *P(74, 98), *P(80, 80))
+    return (lg("ch", (50, 0), (50, 30), [(0, "#F2793A"), (1, "#E2531A")]) + '<path d="%s" fill="url(#ch)"/>' % path(band)
+            + fill(circ(*P(36, 14), X(3.2)), "#FFFFFF", 0.85) + fill(circ(*P(64, 14), X(3.2)), "#FFFFFF", 0.85)
+            + lg("cd", (50, 44), (50, 84), [(0, "#F06A28"), (1, "#D9480F")]) + fill(digits, "url(#cd)")
+            + lg("cc", (80, 80), (90, 90), [(0, "#FFFFFF"), (1, "#C9CACC")]) + fill(curl, "url(#cc)"))
+
+
+def o_clock():
+    hand = lambda p, q, w, col: fill(polyline([p, q], X(w)), col)
+    # a clean dial: no numerals or ticks, long thin hands, an orange seconds hand
+    return (hand(P(50, 50), P(74, 26), 2.4, "#1C1C1E") + hand(P(50, 50), P(26, 34), 3.0, "#1C1C1E")
+            + hand(P(44, 41), P(68, 78), 1.1, "#F26B1D") + fill(circ(*P(50, 50), X(2.6)), "#1C1C1E")
+            + fill(circ(*P(50, 50), X(1.2)), "#F26B1D"))
+
+
+def o_lens():
+    ring_ = circ(*P(50, 50), X(30))
+    return (soft_shadow(ring_, op=0.08)
+            + lg("cr", (50, 20), (50, 80), [(0, "#FFFFFF"), (1, "#C4C6C8")]) + fill(ring_, "url(#cr)")
+            + rg("cb", (50, 56), 22, [(0, "#3A3A3C"), (0.7, "#0C0C0E"), (1, "#000000")]) + fill(circ(*P(50, 50), X(23)), "url(#cb)")
+            + fill(circ(*P(50, 50), X(21)), "#000000", 0.0)
+            + lg("cg", (50, 32), (50, 50), [(0, "#FFFFFF", 0.75), (1, "#FFFFFF", 0.0)])
+            + '<ellipse cx="%.2f" cy="%.2f" rx="%.2f" ry="%.2f" fill="url(#cg)"/>' % (*P(50, 40), X(13), X(8)))
+
+
+def o_flower():
+    petal = lambda a: ('<path d="M%.2f,%.2f C%.2f,%.2f %.2f,%.2f %.2f,%.2f C%.2f,%.2f %.2f,%.2f %.2f,%.2f Z" fill="{F}" transform="rotate(%d %.2f %.2f)"/>'
+                       % (*P(50, 50), *P(38, 40), *P(42, 22), *P(50, 14), *P(58, 22), *P(62, 40), *P(50, 50), a, *P(50, 50)))
+    petals = "".join(petal(a) for a in range(0, 360, 72))
+    return (soft_shadow(petals, op=0.08) + lg("fp", (50, 14), (50, 86), [(0, "#FFFFFF"), (1, "#DCD6EA")]) + fill(petals, "url(#fp)")
+            + rg("fc", (50, 50), 8, [(0, "#FFF6D0"), (1, "#C9B8E8")]) + fill(circ(*P(50, 50), X(6)), "url(#fc)"))
+
+
+def o_sticky():
+    note = poly([P(16, 16), P(84, 16), P(84, 70), P(70, 84), P(16, 84)])
+    curl = poly([P(84, 70), P(70, 84), P(72, 72)])
+    scrib = "".join(fill(polyline(pts, X(1.6)), "#2A2A2A") for pts in (
+        [P(26, 40), P(30, 34), P(33, 42), P(37, 34), P(40, 42), P(44, 34), P(47, 42), P(51, 34), P(54, 42), P(60, 36), P(66, 40)],
+        [P(26, 56), P(30, 50), P(33, 58), P(37, 50), P(40, 58), P(44, 50), P(48, 58), P(54, 52), P(62, 56), P(70, 52)]))
+    return (soft_shadow(note, op=0.09) + lg("sn", (50, 16), (50, 84), [(0, "#FBEF7E"), (1, "#F2DC45")]) + fill(note, "url(#sn)")
+            + scrib + lg("sc", (72, 72), (80, 80), [(0, "#FFFBE0"), (1, "#D8C24A")]) + fill(curl, "url(#sc)"))
+
+
+def o_magnifier():
+    glass = circ(*P(44, 44), X(24))
+    handle = polyline([P(60, 60), P(78, 78)], X(10))
+    return (soft_shadow(glass + handle, op=0.10)
+            + lg("mh", (60, 60), (80, 80), [(0, "#6E7072"), (1, "#2E3032")]) + fill(handle, "url(#mh)")
+            + lg("mr", (44, 20), (44, 68), [(0, "#FFFFFF"), (1, "#B8BABC")]) + fill(glass, "url(#mr)")
+            + rg("mg", (44, 40), 20, [(0, "#E8F0F4"), (1, "#9AA6AE")]) + fill(circ(*P(44, 44), X(19)), "url(#mg)")
+            + lg("mx", (44, 26), (44, 44), [(0, "#FFFFFF", 0.8), (1, "#FFFFFF", 0.0)])
+            + '<ellipse cx="%.2f" cy="%.2f" rx="%.2f" ry="%.2f" fill="url(#mx)"/>' % (*P(44, 35), X(12), X(8)))
+
+
+def o_gear():
+    teeth = "".join('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="{F}" transform="rotate(%d %.2f %.2f)"/>' % (
+        *P(43, 14), X(14), X(16), X(2.5), a, *P(50, 50)) for a in range(0, 360, 45))
+    body = teeth + circ(*P(50, 50), X(28))
+    return (soft_shadow(body, op=0.14) + lg("gg", (50, 14), (50, 86), [(0, "#FFFFFF"), (0.5, "#D6D8DA"), (1, "#9A9C9E")]) + fill(body, "url(#gg)")
+            + lg("gi", (50, 34), (50, 66), [(0, "#8E9092"), (1, "#E6E8EA")]) + fill(circ(*P(50, 50), X(15)), "url(#gi)")
+            + rg("gk", (50, 50), 10, [(0, "#4A4C4E"), (1, "#1E2022")]) + fill(circ(*P(50, 50), X(9)), "url(#gk)"))
+
+
+# name -> ((top, bottom) tile colours or "light", object). Overrides ICONS: the objects carry their own shading
+OBJECTS = {
+    "browser": (("#32B6D0", "#155392"), o_globe), "contacts": (("#259EDC", "#1046B5"), o_person),
+    "calendar": ("light", o_calendar_page), "clock": ("light", o_clock), "camera": (("#E3E3E3", "#B5B5B5"), o_lens),
+    "gallery": (("#8B01D5", "#3A019D"), o_flower), "notes": (("#F3DB4B", "#E8C93A"), o_sticky),
+    "search": (("#A0A0A0", "#4F4F4F"), o_magnifier), "settings": (("#717171", "#2F2F2F"), o_gear),
+}
+# the lit-glyph icons take the measured tile pairs too
+TILES = {"phone": ("#99D300", "#409700"), "messages": ("#28ACE2", "#1148B9"), "newmessage": ("#28ACE2", "#1148B9"),
+         "email": ("#0089D2", "#004BAA"), "music": ("#DA14D9", "#A809A7"), "calculator": ("#F0C000", "#DC6A00"),
+         "catalogue": ("#428ADE", "#1C39B1"), "scut_call": ("#99D300", "#409700"), "scut_settings": ("#717171", "#2F2F2F")}
+
+
 # name -> (accent or "light", glyph). Accents: the language's accent table where it names the app, else a palette colour.
 ICONS = {
     "phone": ("#62B700", g_handset), "contacts": ("#007DC9", g_person), "messages": ("#09A7CC", g_bubble),
@@ -330,12 +472,61 @@ ICONS = {
 }
 
 
+# Crystal Project objects (Everaldo Coelho, LGPL; traced from the 128 px PNGs into skin/icons/crystal/*.svgfrag, 172 px canvas)
+# set on our tile at 70 %, with a soft contact shadow
+CRYSTAL = {"browser": ("browser", ("#32B6D0", "#155392")), "calendar": ("date", "light"), "clock": ("clock", "light"),
+           "settings": ("kcmsystem", ("#717171", "#2F2F2F")), "notes": ("knotes", ("#F3DB4B", "#E8C93A")),
+           "folder_games": ("package_games", ("#60AD00", "#336500")), "themes": ("kcoloredit", ("#8B01D5", "#3A019D")),
+           "messages": ("chat", ("#28ACE2", "#1148B9")), "contacts": ("kaddressbook", ("#259EDC", "#1046B5")),
+           "phone": ("linphone", ("#99D300", "#409700")), "music": ("mp3", ("#DA14D9", "#A809A7")),
+           "search": ("kfind", ("#A0A0A0", "#4F4F4F"))}
+
+
+def crystal_icon(frag, tile):
+    body = open(os.path.join(OUT, "crystal", frag + ".svgfrag")).read()
+    k, off = 0.70, S * 0.15
+    # one soft contact shadow: stacked ellipses under the object (no copies of the traced object: they cost the icon server)
+    sh = "".join('<ellipse cx="%.2f" cy="%.2f" rx="%.2f" ry="%.2f" fill="#000000" fill-opacity="0.07"/>' % (C, S * 0.83, S * (0.30 - 0.03 * i), S * (0.05 - 0.008 * i))
+                 for i in range(4))
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny" '
+            'width="%d" height="%d" viewBox="0 0 %d %d">\n%s%s<g transform="translate(%.2f %.2f) scale(%g)">%s</g>\n</svg>\n'
+            % (S, S, S, S, tile_svg(tile), sh, off, off - S * 0.02, k, body))
+
+
+def icon_for(name):
+    if name in CRYSTAL:
+        return crystal_icon(*CRYSTAL[name])
+    if name in OBJECTS:
+        return obj_icon(*OBJECTS[name])
+    accent, glyph = ICONS[name]
+    return icon(TILES.get(name, accent), glyph)
+
+
+def tile_svg(tile):
+    light = tile == "light"
+    top, bot = ("#FCFCFD", "#C7C8C9") if light else tile
+    out = ('<defs><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" y1="%.2f" x2="0" y2="%.2f">'
+           '<stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient></defs>\n'
+           '<path d="%s" fill="url(#t)"/>\n' % (C - R * 0.75, C + R * 0.75, top, bot, TILE_PATH))
+    rim = "#FFFFFF" if light else rgbhex(tuple(min(1, v + 0.10) for v in hexrgb(top)))
+    return out + '<path d="%s %s" fill="%s" fill-opacity="0.55" fill-rule="evenodd"/>\n' % (TILE_PATH, RIM_INNER, rim)
+
+
+def obj_icon(tile, draw):
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny" '
+            'width="%d" height="%d" viewBox="0 0 %d %d">\n%s%s\n</svg>\n' % (S, S, S, S, tile_svg(tile), draw()))
+
+
 def icon(accent, glyph):
     light = accent == "light"
     if light:
         top, bot = "#FCFCFD", "#D1D3D4"
         g0, g1 = 0.0, 1.0
         gcol = GLYPH_DARK
+    elif isinstance(accent, tuple):
+        top, bot = accent
+        g0, g1 = 0.10, 0.90
+        gcol = GLYPH_LIT
     else:
         top, bot = tile_colours(accent)
         g0, g1 = 0.10, 0.72
@@ -371,8 +562,8 @@ def icon(accent, glyph):
 
 
 def main():
-    for name, (accent, glyph) in sorted(ICONS.items()):
-        open(os.path.join(OUT, name + ".svg"), "w", newline="\n").write(icon(accent, glyph))
+    for name in sorted(set(ICONS) | set(OBJECTS)):
+        open(os.path.join(OUT, name + ".svg"), "w", newline="\n").write(icon_for(name))
         print(name)
 
 

@@ -9,6 +9,7 @@ import os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKIN = os.path.join(HERE, "..", "skin")
 def which(n): return shutil.which(n) or os.path.join("/opt/symbian-hosttools", n)
+SVG_MAX_BYTES, SVG_MAX_PATHS = 140000, 1000   # verified 2026-12-04: 133 KB / 225 paths render
 def svg_problems(root):
     """Every SVG of the skin against what renders on the phone. A skin item whose SVG fails to render reaches the apps as a
     dead bitmap (the home screen was panicked by WSERV, panic 7, over an icon with <text>), so such an SVG fails the build.
@@ -22,6 +23,11 @@ def svg_problems(root):
             s = open(p, encoding="utf-8", errors="replace").read()
             for tag in ("<text", "<filter", "<clipPath", "<mask", "<image", "<foreignObject"):
                 if tag in s: bad.append("%s: %s>" % (os.path.relpath(p, root), tag))
+            # weight: the icon server renders every SVG in its own heap; traced icons of 0.8-3.5 MB / up to 17,000 paths
+            # killed the home screen (WSERV panic 7). The budget is the largest weight verified to render on the phone
+            n = s.count("<path")
+            if len(s) > SVG_MAX_BYTES or n > SVG_MAX_PATHS:
+                bad.append("%s: too heavy (%d bytes, %d paths; budget %d, %d)" % (os.path.relpath(p, root), len(s), n, SVG_MAX_BYTES, SVG_MAX_PATHS))
             for g in re.findall(r"<(?:linear|radial)Gradient\b[^>]*>", s):
                 if 'gradientUnits="userSpaceOnUse"' not in g: bad.append("%s: a gradient without gradientUnits=\"userSpaceOnUse\"" % os.path.relpath(p, root))
     return bad
