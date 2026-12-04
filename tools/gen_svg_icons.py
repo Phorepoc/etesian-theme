@@ -490,13 +490,16 @@ CRYSTAL = {"browser": ("browser", ("#32B6D0", "#155392")), "calendar": ("date", 
 
 def crystal_icon(frag, tile):
     body = open(os.path.join(OUT, "crystal", frag + ".svgfrag")).read()
-    k, off = 0.70, S * 0.15
-    # one soft contact shadow: stacked ellipses under the object (no copies of the traced object: they cost the icon server)
-    sh = "".join('<ellipse cx="%.2f" cy="%.2f" rx="%.2f" ry="%.2f" fill="#000000" fill-opacity="0.035"/>' % (C, S * 0.80, S * (0.26 - 0.03 * i), S * (0.035 - 0.006 * i))
-                 for i in range(4))
+    k, off = 0.70, S * 0.15          # the object fills 70 % of the tile, centred (trace.py crops each object to its outline)
+    # the cast shadow sits right at the object's bottom edge (top light, as the Etesian emboss): the object's own silhouette
+    # in a darker shade of the tile, 1.5 % then 3 % down -- no floor shadow under it
+    sil = open(os.path.join(OUT, "crystal", frag + ".svgsil")).read()
+    shade_c = "#000000" if tile == "light" else shade(tile[1], 0.45)
+    sh = "".join('<g transform="translate(%.2f %.2f) scale(%g)">%s</g>' % (off, off + S * d, k, sil.replace('fill="{F}"', 'fill="%s" fill-opacity="%g"' % (shade_c, op)))
+                 for d, op in ((0.030, 0.18), (0.015, 0.30)))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny" '
             'width="%d" height="%d" viewBox="0 0 %d %d">\n%s%s<g transform="translate(%.2f %.2f) scale(%g)">%s</g>\n</svg>\n'
-            % (S, S, S, S, tile_svg(tile), sh, off, off - S * 0.02, k, body))
+            % (S, S, S, S, tile_svg(tile), sh, off, off, k, body))
 
 
 def icon_for(name):
