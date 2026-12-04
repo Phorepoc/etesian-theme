@@ -17,7 +17,7 @@ export PHE_PALETTE
 export PHE_SVGTENC=${PHE_SVGTENC:-$PHOREPOC_PDK/tools/svgtenc/svgtbinencode}
 OUT=$PHOREPOC_BUILD/skin-gen
 FILES=()
-# two skins: "Etesian" = the Hybrid colour mode (the default, UID E7016B33) and "Etesian Dark" (E7016B31)
+# two skins, both dark: "Etesian" (UID E7016B33) and "Etesian Dark" (E7016B31)
 for pair in "etesian:E7016B33" "etesian-dark:E7016B31"; do
   name=${pair%%:*}; uid=${pair##*:}
   python3 "$REPO/tools/build_skin.py" "$name" "$OUT"
