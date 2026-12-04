@@ -3,11 +3,11 @@
 The Etesian design language (the N9's look, re-envisioned) as a standard S60 theme for Symbian^3 and Phorepoc OS: dark colours, its own
 application icons and the Fira Sans typeface.
 
-- `skin/` two skins: `etesian.txt` = "Etesian" (UID E7016B33, made by `tools/gen_hybrid.py`) and `etesian-dark.txt` = "Etesian Dark" (UID E7016B31): both the dark palette, as on the N9, the backgrounds, `icons/` the 37 application icons (22 bitmap icons from the n9ish pack by speactra, N9-like icons by hpluslabels, GPL-3.0, `icons/n9ish/` and `icons/bmp/`; the other 15 Phorepoc's own drawings in the same style, `icons/own/`; see NOTICE)
+- `skin/` two skins: `etesian.txt` = "Etesian" (UID E7016B33, made by `tools/gen_hybrid.py`) and `etesian-dark.txt` = "Etesian Dark" (UID E7016B31): both the dark palette, as on the N9, the backgrounds, `icons/` the application, folder and shortcut icons, all scalable SVG drawings of Phorepoc's own (`tools/gen_svg_icons.py`)
   (SVG, `mapping.txt` = application UID to icon).
 - `fonts/` Fira Sans Light, Regular and Bold, unmodified, with the SIL OFL.
 - `tools/build_skin.py` compiles the skin with the pdk toolchain (`akn_skin_desc_compiler`, `mifconv`) into `.skn`, `.mif` and `.mbm`.
-  `gen_descriptor.py`, `gen_frames.py` and `gen_n9_style_icons.py` are the maintainer tools that write the descriptor, the frames and the own icons.
+  `gen_descriptor.py`, `gen_frames.py` and `gen_svg_icons.py` are the maintainer tools that write the descriptor, the frames and the icons.
 
 ## Where it is used
 

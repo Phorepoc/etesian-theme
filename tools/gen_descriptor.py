@@ -72,6 +72,12 @@ FOLDERS += ''.join('BITMAP IID=%s c16 icons/%s.svg SOFTMASK\n\n' % (i, f)
 # the home shortcut widget's own icons (QgnFrwidgetScut*)
 FOLDERS += ''.join('BITMAP IID=QgnFrwidgetScut%s c16 icons/%s.svg SOFTMASK\n\n' % (i, f) for i, f in (
     ('NewMessage', 'newmessage'), ('Call', 'scut_call'), ('Settings', 'scut_settings'), ('Feed', 'scut_feed'), ('Refresh', 'scut_refresh')))
+# Messaging's "write message" icon (the home New message shortcut shows it)
+FOLDERS += ''.join('BITMAP IID=%s c16 icons/newmessage.svg SOFTMASK\n\n' % i for i in ('QgnPropMceWriteSub', 'QgnMenuMceUnified', 'QgnMenuMceSms'))
+# the home soft-key bar masks (eikcba: the bar background shows through these, the wallpaper elsewhere): full, so the bar is one band
+FOLDERS += ''.join('BITMAP IID=QgnIndiSctrlSkMask%sPrt c16 indi/full.svg SOFTMASK\n\n' % i for i in ('Left', 'Middle', 'Right'))
+# ... and with a skin wallpaper (KPslnWallpaperType 0) eikcba masks the bar with these: full too
+FOLDERS += ''.join('BITMAP IID=%s c16 indi/full.svg SOFTMASK\n\n' % i for i in ('QgnGrafBgPrtBottomMaskIcon', 'QgnGrafBgLscBottomMaskIcon'))
 FOOTER = '\n' + ''.join([DIM, IDLE, FOLDERS]
     )
 main(sys.argv[1])

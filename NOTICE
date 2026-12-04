@@ -54,15 +54,11 @@ Those are separate agreements; they do not change the terms above for anyone who
 
 ----------------------------------------------------------------------------------------------------
 
-# Third-party icons (GPL-3.0)
+# Application icons
 
-The bitmap application icons of the theme are taken, unmodified apart from the conversion to bitmap MIF (tools/import_png_icons.py),
-from the n9ish icon pack for Sailfish OS, https://github.com/speactra/harbour-themepack-n9ish (speactra), licensed GNU General Public
-License v3.0 (LICENSES/GPL-3.0-only.txt). The pack credits: "The N9-like icons used in this pack are made by hpluslabels on XDA", and
-fills its gaps from the Evolve Plus icon pack by fravaccaro (https://openrepos.net/content/fravaccaro/evolve-plus-icons). The source PNGs
-are in skin/icons/n9ish/ with their file names mapped in tools/import_png_icons.py (the application UID of each is in skin/icons/mapping.txt).
-The icons are GPL-3.0 parts of an AGPL-3.0-only work, which the two licences allow to be combined (GPL-3.0 section 13 / AGPL-3.0 section 13).
-The remaining 15 application icons are Phorepoc's own drawings in the same style and size (tools/gen_n9_style_icons.py, sources in skin/icons/own/, AGPL-3.0-only).
+Every application, folder and shortcut icon of the theme is a scalable (SVG) drawing of Phorepoc's own, written by
+tools/gen_svg_icons.py (AGPL-3.0-only). Earlier releases carried bitmap icons from the n9ish icon pack (GPL-3.0); they were removed
+on 2026-12-04 and no part of them remains in the theme.
 
 skin/wallpapers/etesian-aurora.bmp: the "Etesian Aurora" wallpaper of etesian-ui (os/src/etesianhome/data/wallpapers, drawn by its
 tools/gen_wallpapers.py; AGPL-3.0-only, an original work of the Phorepoc project), scaled to 360 x 640.
