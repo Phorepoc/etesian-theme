@@ -58,11 +58,14 @@ IDLE = 'BITMAP IID=QsnBgScreenIdle c24 wallpapers/etesian-aurora.bmp STRETCH\n\n
 DIM = ''.join(('SCALABLEITEM IID=%s INPUT=none OUTPUT=0/RGB\n\tEFFECT UID=0x101F8748 INPUTA=none INPUTB=none OUTPUT=0/RGBA\n'
                '\t\t\tBMP f c24 wallpapers/etesian-aurora-dim.bmp\n\t\t\tINT ms 0\n\t\tEND\nEND\n') % i for i in ('QsnBgScreen', 'QsnBgScreenMp'))
 # the app menu's folders (matrixmenu: QgnPropFolderAppsMedium, an empty one QgnMenuFolderEmpty): the Etesian folder squircle
-FOLDERS = ''.join('BITMAP IID=%s c24 icons/bmp/folder.bmp SOFTMASK=icons/bmp/folder_mask_soft.bmp STRETCH\n\n' % i
+FOLDERS = ''.join('BITMAP IID=%s c16 icons/folder.svg SOFTMASK\n\n' % i
                   for i in ('QgnPropFolderAppsMedium', 'QgnMenuFolderEmpty'))
-# the typed folders of matrixmenudata.xml (icon_skin_minor_id): Internet, Games, Applications
-FOLDERS += ''.join('BITMAP IID=%s c24 icons/bmp/%s.bmp SOFTMASK=icons/bmp/%s_mask_soft.bmp STRETCH\n\n' % (i, f, f)
+# the typed folders of matrixmenudata.xml (icon_skin_minor_id): Internet, Games, Applications (SVG: rendered at size)
+FOLDERS += ''.join('BITMAP IID=%s c16 icons/%s.svg SOFTMASK\n\n' % (i, f)
                    for i, f in (('QgnMenuGroupWeb', 'folder_internet'), ('QgnMenuGames', 'folder_games'), ('QgnMenuGroupApps', 'folder_apps')))
+# the home shortcut widget's own icons (QgnFrwidgetScut*)
+FOLDERS += ''.join('BITMAP IID=QgnFrwidgetScut%s c16 icons/%s.svg SOFTMASK\n\n' % (i, f) for i, f in (
+    ('NewMessage', 'newmessage'), ('Call', 'scut_call'), ('Settings', 'scut_settings'), ('Feed', 'scut_feed'), ('Refresh', 'scut_refresh')))
 FOOTER = '\n' + ''.join([DIM, IDLE, FOLDERS]
     + [bg(i, 'qsn_bg_area_status.svg') for i in ('QsnBgAreaStaconRt', 'QsnBgAreaStaconLt', 'QsnBgAreaStaconLb', 'QsnBgAreaStaconRb')])
 main(sys.argv[1])
