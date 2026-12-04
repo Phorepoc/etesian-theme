@@ -99,16 +99,18 @@ def piece(name, st):
         # the guide's lit top edge, as on its icons and surfaces
         b = st["band"]
         # the platform default skin's soft-key frame values: an OPAQUE vertical gradient
-        # (b["stops"]), a white top line at 25 %, a black line along the bottom edge (Evolve: a 90 % -> 0 shadow); gradients in
+        # (b["stops"]); gradients in
         # userSpaceOnUse units (the only form the skin encoder keeps)
         gid = "g" + name
         grad = ('<defs><linearGradient id="%s" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="%g">' % (gid, S)
                 + "".join('<stop offset="%g" stop-color="#%s"/>' % (o, c) for o, c in b["stops"]) + '</linearGradient></defs>'
                 + '<rect x="0" y="0" width="%g" height="%g" fill="url(#%s)"/>' % (S, S, gid))
+        # the top and bottom pieces are a few pixels high: a whole gradient in each drew light and dark stripes along the bar's
+        # edges. They take the gradient's end colours; the sides and the centre stretch to the same height and carry the one gradient
         if name in ("t", "tl", "tr"):
-            return grad + rect(0, 0, S, 1, "FFFFFF", b["hi"])
+            return rect(0, 0, S, S, b["stops"][0][1], 1.0)
         if name in ("b", "bl", "br"):
-            return grad + rect(0, S - 1, S, 1, "000000", 0.9)
+            return rect(0, 0, S, S, b["stops"][-1][1], 1.0)
         return grad
     if name == "tl": return corner(False, False, st)
     if name == "tr": return corner(True, False, st)

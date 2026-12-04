@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny" preserveAspectRatio="none" width="16" height="16" viewBox="0 0 16 16">
-<defs><linearGradient id="gbl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="16"><stop offset="0" stop-color="#355CA6"/><stop offset="1" stop-color="#4D8DCA"/></linearGradient></defs><rect x="0" y="0" width="16" height="16" fill="url(#gbl)"/><rect x="0" y="15" width="16" height="1" fill="#000000" fill-opacity="0.9"/>
+<rect x="0" y="0" width="16" height="16" fill="#4D8DCA" fill-opacity="1"/>
 </svg>
