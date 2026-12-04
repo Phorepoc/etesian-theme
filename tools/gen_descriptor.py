@@ -53,6 +53,16 @@ def bg(iid, f):
             '\t\t\tBMP f c16 %s SOFTMASK\n\t\t\tINT ms 0\n\t\tEND\nEND\n' % (iid, f))
 # QsnBgScreenIdle: the home screen's wallpaper, full-bleed under translucent bars (etesian-ui's "Etesian Aurora", 360 x 640)
 IDLE = 'BITMAP IID=QsnBgScreenIdle c24 wallpapers/etesian-aurora.bmp STRETCH\n\n'
-FOOTER = '\n' + ''.join([bg('QsnBgScreen', 'qsn_bg_screen.svg'), bg('QsnBgScreenMp', 'qsn_bg_screen.svg'), IDLE]
+# every other screen (the app menu, apps): the same wallpaper at 40 % brightness
+# (scalable items: the app menu asks for QsnBgScreen as one and ignores a plain BITMAP -- it drew white)
+DIM = ''.join(('SCALABLEITEM IID=%s INPUT=none OUTPUT=0/RGB\n\tEFFECT UID=0x101F8748 INPUTA=none INPUTB=none OUTPUT=0/RGBA\n'
+               '\t\t\tBMP f c24 wallpapers/etesian-aurora-dim.bmp\n\t\t\tINT ms 0\n\t\tEND\nEND\n') % i for i in ('QsnBgScreen', 'QsnBgScreenMp'))
+# the app menu's folders (matrixmenu: QgnPropFolderAppsMedium, an empty one QgnMenuFolderEmpty): the Etesian folder squircle
+FOLDERS = ''.join('BITMAP IID=%s c24 icons/bmp/folder.bmp SOFTMASK=icons/bmp/folder_mask_soft.bmp STRETCH\n\n' % i
+                  for i in ('QgnPropFolderAppsMedium', 'QgnMenuFolderEmpty'))
+# the typed folders of matrixmenudata.xml (icon_skin_minor_id): Internet, Games, Applications
+FOLDERS += ''.join('BITMAP IID=%s c24 icons/bmp/%s.bmp SOFTMASK=icons/bmp/%s_mask_soft.bmp STRETCH\n\n' % (i, f, f)
+                   for i, f in (('QgnMenuGroupWeb', 'folder_internet'), ('QgnMenuGames', 'folder_games'), ('QgnMenuGroupApps', 'folder_apps')))
+FOOTER = '\n' + ''.join([DIM, IDLE, FOLDERS]
     + [bg(i, 'qsn_bg_area_status.svg') for i in ('QsnBgAreaStaconRt', 'QsnBgAreaStaconLt', 'QsnBgAreaStaconLb', 'QsnBgAreaStaconRb')])
 main(sys.argv[1])

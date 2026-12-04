@@ -24,8 +24,10 @@ def lit(fill, rim, hi="FFFFFF", ho=0.16, fo=1.0, ro=1.0):
 PRESSED = lit("1B3C70", ACC, ho=0.10)
 CHROME = {   # the bottom bar and its buttons, popups: dark in both skins (guide 20-phone: chrome and popups are "always inverted")
     # soft keys: flat labels on the bar, a button only while pressed (no boxed buttons on a dark phone)
-    "SkButton": lit("141414", "141414", ho=0.0, fo=0.0, ro=0.0), "SkButtonPressed": PRESSED,
-    "SkButtonCenter": lit("141414", "141414", ho=0.0, fo=0.0, ro=0.0), "SkButtonCenterPressed": PRESSED,
+    # the buttons cover the whole bar (the home screen draws no bar item behind them), so they ARE the bar: one translucent near-black
+    # band with square corners and no rim, the same on every screen; the bar items below are transparent so nothing stacks
+    "SkButton": dict(lit("161616", "161616", ho=0.0, fo=0.94, ro=0.0), band=dict(top="2E2E30", bottom="0C0C0C", hi=0.22)), "SkButtonPressed": dict(PRESSED, band=dict(top="2B5AA6", bottom="12305E", hi=0.30)),
+    "SkButtonCenter": dict(lit("161616", "161616", ho=0.0, fo=0.94, ro=0.0), band=dict(top="2E2E30", bottom="0C0C0C", hi=0.22)), "SkButtonCenterPressed": dict(PRESSED, band=dict(top="2B5AA6", bottom="12305E", hi=0.30)),
     "FnButtonNormal": lit("2A2A2A", "505050"), "FnButtonPressed": PRESSED, "FnButtonInactive": lit("1C1C1C", "343434", ho=0.05, fo=0.8, ro=0.8),
     "TbButton": lit("2A2A2A", "505050"), "TbButtonPressed": PRESSED, "TbButtonInactive": lit("1C1C1C", "343434", ho=0.05, fo=0.8, ro=0.8), "TbButtonMode": lit("1B3C70", ACC, ho=0.10),
     "Popup": lit("1A1A1A", "3A3A3A", ho=0.10, fo=0.96), "PopupHeading": lit("262626", "3A3A3A", ho=0.14), "PopupSub": lit("202020", "3A3A3A", ho=0.08),
@@ -61,7 +63,7 @@ FRAMES = [
 
 # bar backgrounds: scalable items, a translucent dark bar with a lighter top edge
 BARS = ["QsnBgAreaControl", "QsnBgAreaControlIdle", "QsnBgAreaControlMp", "QsnBgAreaControlPopup"]
-BAR = dict(fill="141414", fo=0.88, edge="3A3A3A", eo=1.0)
+BAR = dict(fill="0A0A0A", fo=0.0, edge="0A0A0A", eo=0.0)	# transparent: the soft-key buttons draw the band
 
 
 def svg(body):
@@ -90,6 +92,15 @@ def corner(flip_x, flip_y, st):
 def piece(name, st):
     f, fo, r, ro = st["fill"], st["fo"], st["rim"], st["ro"]
     base = rect(0, 0, S, S, f, fo)
+    if st.get("band"):
+        # the lit band (the soft-key bar): the top pieces carry a light line and the lighter top shade, the rest fades to near-black --
+        # the guide's lit top edge, as on its icons and surfaces
+        b = st["band"]
+        if name in ("t", "tl", "tr"):
+            return (rect(0, 0, S, S, b["top"], fo) + rect(0, 0, S, 1.2, "FFFFFF", b["hi"])
+                    + rect(0, 1.2, S, 1, "FFFFFF", b["hi"] * 0.35))
+        # one solid fill (a gradient drew magenta and 8 stacked bands drew white in the app menu)
+        return rect(0, 0, S, S, b["bottom"], fo)
     if name == "tl": return corner(False, False, st)
     if name == "tr": return corner(True, False, st)
     if name == "bl": return corner(False, True, st)

@@ -120,6 +120,34 @@ def glyph(name, d):
         d.rounded_rectangle([c - 44 * u, c - 28 * u, c - 8 * u, c - 10 * u], radius=6 * u, fill=WHITE)
         d.rounded_rectangle([c - 44 * u, c - 20 * u, c + 44 * u, c + 36 * u], radius=9 * u, fill=WHITE)
         d.rounded_rectangle([c - 44 * u, c - 4 * u, c + 44 * u, c + 36 * u], radius=9 * u, fill=(255, 255, 255, 210))
+    elif name == "folder":                                   # the menu folder: the squircle IS the folder; a tab and the fold
+        tab = (255, 255, 255, 150)
+        d.rounded_rectangle([c - 50 * u, c - 46 * u, c - 6 * u, c - 26 * u], radius=8 * u, fill=tab)
+        d.line([(c - 62 * u, c - 22 * u), (c + 62 * u, c - 22 * u)], fill=(255, 255, 255, 120), width=int(3 * u))
+    elif name.startswith("folder_"):                         # a typed menu folder: the folder tab + its own glyph
+        tab = (255, 255, 255, 150)
+        d.rounded_rectangle([c - 50 * u, c - 46 * u, c - 6 * u, c - 26 * u], radius=8 * u, fill=tab)
+        d.line([(c - 62 * u, c - 22 * u), (c + 62 * u, c - 22 * u)], fill=(255, 255, 255, 120), width=int(3 * u))
+        y = c + 16 * u
+        kind = name[7:]
+        if kind == "internet":                               # a globe
+            d.ellipse([c - 30 * u, y - 30 * u, c + 30 * u, y + 30 * u], outline=WHITE, width=int(6 * u))
+            d.ellipse([c - 13 * u, y - 30 * u, c + 13 * u, y + 30 * u], outline=WHITE, width=int(5 * u))
+            d.line([(c - 30 * u, y), (c + 30 * u, y)], fill=WHITE, width=int(5 * u))
+        elif kind == "games":                                # a gamepad
+            d.rounded_rectangle([c - 40 * u, y - 18 * u, c + 40 * u, y + 20 * u], radius=18 * u, fill=WHITE)
+            dk = (220, 140, 0, 255)
+            d.rectangle([c - 28 * u, y - 3 * u, c - 12 * u, y + 3 * u], fill=dk)
+            d.rectangle([c - 23 * u, y - 8 * u, c - 17 * u, y + 8 * u], fill=dk)
+            circle(d, c + 16 * u, y - 4 * u, 5 * u, dk)
+            circle(d, c + 27 * u, y + 5 * u, 5 * u, dk)
+        elif kind == "apps":                                 # a 3 x 3 app grid
+            for i in (-1, 0, 1):
+                for j in (-1, 0, 1):
+                    d.rounded_rectangle([c + i * 22 * u - 8 * u, y + j * 22 * u - 8 * u, c + i * 22 * u + 8 * u, y + j * 22 * u + 8 * u], radius=4 * u, fill=WHITE)
+    elif name == "messages":                                 # an envelope
+        d.rounded_rectangle([c - 46 * u, c - 32 * u, c + 46 * u, c + 32 * u], radius=7 * u, fill=WHITE)
+        d.line([(c - 42 * u, c - 26 * u), (c, c + 4 * u), (c + 42 * u, c - 26 * u)], fill=(40, 140, 170, 255), width=int(5 * u), joint="curve")
     elif name == "shell":                                    # a window
         d.rounded_rectangle([c - 42 * u, c - 34 * u, c + 42 * u, c + 34 * u], radius=8 * u, outline=WHITE, width=int(6 * u))
         d.line([(c - 42 * u, c - 14 * u), (c + 42 * u, c - 14 * u)], fill=WHITE, width=int(6 * u))
@@ -133,6 +161,7 @@ SPEC = {
     "profiles": ((130, 210, 50), (50, 130, 20)), "themes": ((200, 90, 220), (120, 30, 150)), "simservices": ((250, 150, 50), (200, 80, 10)),
     "speeddial": ((250, 200, 60), (210, 140, 10)), "images": ((160, 90, 230), (90, 30, 160)), "wlan": ((80, 160, 250), (30, 90, 200)),
     "files": ((250, 170, 50), (210, 100, 10)), "pebble": ((250, 120, 60), (200, 60, 20)), "shell": ((100, 130, 230), (40, 70, 170)),
+    "folder": ((255, 216, 70), (236, 160, 0)), "folder_internet": ((255, 216, 70), (236, 160, 0)), "folder_games": ((255, 216, 70), (236, 160, 0)), "folder_apps": ((255, 216, 70), (236, 160, 0)), "messages": ((60, 190, 215), (10, 120, 160)),
 }
 
 

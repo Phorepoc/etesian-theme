@@ -6,6 +6,7 @@ E7016B53 phone
 10005903 clock
 102072C3 music
 2002134F gallery
+200009EE gallery
 100058EC settings
 E7016B20 browser
 E7016C60 camera
