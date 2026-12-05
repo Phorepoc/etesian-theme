@@ -123,7 +123,13 @@ def piece(name, st):
     return base                                       # c
 
 
+# the frames whose platform code also draws a SEPARATE centre item by its own id (DrawFrame(.., frameID, centerID); every
+# <frame>Center of the 2010 AknsConstants.hrh that this theme has a frame for): without it the default skin's centre shows
+# through -- the light strip under a popup's heading (QsnFrPopupHeadingCenter, 2026-12-05)
 CENTRES = {"QgnFrSctrlSkButton": "QgnFrSctrlSkButtonCenter", "QgnFrSctrlSkButtonPressed": "QgnFrSctrlSkButtonCenterPressed"}
+CENTRES.update({iid: iid + "Center" for iid in ("QsnFrButtonTb", "QgnFrSctrlButton", "QsnFrList", "QsnFrGrid", "QsnFrInput",
+                                                 "QsnFrInputCharPreview", "QsnFrPopup", "QsnFrPopupHeading", "QsnFrNotepad",
+                                                 "QsnFrSetOptFoc")})
 ORDER = ["tl", "tr", "bl", "br", "t", "b", "l", "r", "c"]
 
 
@@ -147,7 +153,7 @@ def main():
             lines.append("END")
             inc.append(nl.join(lines))
             if iid in CENTRES:
-                # the separate centre item the soft keys draw with (DrawFrame(.., frameID, centerID)): a single image, the frame's own centre
+                # the separate centre item (DrawFrame(.., frameID, centerID)): a single image, the frame's own centre
                 # piece -- as the default skin defines it; without it the stock centre shows through
                 inc.append("BITMAP IID=%s c16 frames/%s_%s_c.svg SOFTMASK STRETCH" % (CENTRES[iid], mode if fam in content else "chrome", fam.lower()))
         body = rect(0, 0, S, S, BAR["fill"], BAR["fo"]) + rect(0, 0, S, 1, BAR["edge"], BAR["eo"])
