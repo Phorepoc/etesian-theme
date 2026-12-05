@@ -67,6 +67,7 @@ FRAME IID=QsnFrButtonTb
 	c16 frames/chrome_tbbutton_r.svg SOFTMASK STRETCH
 	c16 frames/chrome_tbbutton_c.svg SOFTMASK STRETCH
 END
+BITMAP IID=QsnFrButtonTbCenter c16 frames/chrome_tbbutton_c.svg SOFTMASK STRETCH
 FRAME IID=QsnFrButtonTbPressed
 	c16 frames/chrome_tbbuttonpressed_tl.svg SOFTMASK
 	c16 frames/chrome_tbbuttonpressed_tr.svg SOFTMASK
@@ -155,6 +156,7 @@ FRAME IID=QgnFrSctrlButton
 	c16 frames/dark_button_r.svg SOFTMASK STRETCH
 	c16 frames/dark_button_c.svg SOFTMASK STRETCH
 END
+BITMAP IID=QgnFrSctrlButtonCenter c16 frames/dark_button_c.svg SOFTMASK STRETCH
 FRAME IID=QgnFrSctrlButtonPressed
 	c16 frames/dark_buttonpressed_tl.svg SOFTMASK
 	c16 frames/dark_buttonpressed_tr.svg SOFTMASK
@@ -177,6 +179,7 @@ FRAME IID=QsnFrList
 	c16 frames/dark_list_r.svg SOFTMASK STRETCH
 	c16 frames/dark_list_c.svg SOFTMASK STRETCH
 END
+BITMAP IID=QsnFrListCenter c16 frames/dark_list_c.svg SOFTMASK STRETCH
 FRAME IID=QsnFrListPressed
 	c16 frames/dark_listpressed_tl.svg SOFTMASK
 	c16 frames/dark_listpressed_tr.svg SOFTMASK
@@ -199,6 +202,7 @@ FRAME IID=QsnFrGrid
 	c16 frames/dark_grid_r.svg SOFTMASK STRETCH
 	c16 frames/dark_grid_c.svg SOFTMASK STRETCH
 END
+BITMAP IID=QsnFrGridCenter c16 frames/dark_grid_c.svg SOFTMASK STRETCH
 FRAME IID=QsnFrGridPressed
 	c16 frames/dark_gridpressed_tl.svg SOFTMASK
 	c16 frames/dark_gridpressed_tr.svg SOFTMASK
@@ -221,6 +225,7 @@ FRAME IID=QsnFrInput
 	c16 frames/dark_input_r.svg SOFTMASK STRETCH
 	c16 frames/dark_input_c.svg SOFTMASK STRETCH
 END
+BITMAP IID=QsnFrInputCenter c16 frames/dark_input_c.svg SOFTMASK STRETCH
 FRAME IID=QsnFrInputCharPreview
 	c16 frames/dark_inputcharpreview_tl.svg SOFTMASK
 	c16 frames/dark_inputcharpreview_tr.svg SOFTMASK
@@ -232,6 +237,7 @@ FRAME IID=QsnFrInputCharPreview
 	c16 frames/dark_inputcharpreview_r.svg SOFTMASK STRETCH
 	c16 frames/dark_inputcharpreview_c.svg SOFTMASK STRETCH
 END
+BITMAP IID=QsnFrInputCharPreviewCenter c16 frames/dark_inputcharpreview_c.svg SOFTMASK STRETCH
 FRAME IID=QsnFrPopup
 	c16 frames/chrome_popup_tl.svg SOFTMASK
 	c16 frames/chrome_popup_tr.svg SOFTMASK
@@ -243,6 +249,7 @@ FRAME IID=QsnFrPopup
 	c16 frames/chrome_popup_r.svg SOFTMASK STRETCH
 	c16 frames/chrome_popup_c.svg SOFTMASK STRETCH
 END
+BITMAP IID=QsnFrPopupCenter c16 frames/chrome_popup_c.svg SOFTMASK STRETCH
 FRAME IID=QsnFrPopupHeading
 	c16 frames/chrome_popupheading_tl.svg SOFTMASK
 	c16 frames/chrome_popupheading_tr.svg SOFTMASK
@@ -254,6 +261,7 @@ FRAME IID=QsnFrPopupHeading
 	c16 frames/chrome_popupheading_r.svg SOFTMASK STRETCH
 	c16 frames/chrome_popupheading_c.svg SOFTMASK STRETCH
 END
+BITMAP IID=QsnFrPopupHeadingCenter c16 frames/chrome_popupheading_c.svg SOFTMASK STRETCH
 FRAME IID=QsnFrPopupSub
 	c16 frames/chrome_popupsub_tl.svg SOFTMASK
 	c16 frames/chrome_popupsub_tr.svg SOFTMASK
@@ -287,6 +295,7 @@ FRAME IID=QsnFrNotepad
 	c16 frames/dark_notepad_r.svg SOFTMASK STRETCH
 	c16 frames/dark_notepad_c.svg SOFTMASK STRETCH
 END
+BITMAP IID=QsnFrNotepadCenter c16 frames/dark_notepad_c.svg SOFTMASK STRETCH
 FRAME IID=QsnFrSetOptFoc
 	c16 frames/chrome_setoptfoc_tl.svg SOFTMASK
 	c16 frames/chrome_setoptfoc_tr.svg SOFTMASK
@@ -298,6 +307,7 @@ FRAME IID=QsnFrSetOptFoc
 	c16 frames/chrome_setoptfoc_r.svg SOFTMASK STRETCH
 	c16 frames/chrome_setoptfoc_c.svg SOFTMASK STRETCH
 END
+BITMAP IID=QsnFrSetOptFocCenter c16 frames/chrome_setoptfoc_c.svg SOFTMASK STRETCH
 SCALABLEITEM IID=QsnBgAreaControlMp INPUT=none OUTPUT=0/RGBA
 	EFFECT UID=0x101F8748 INPUTA=none INPUTB=none OUTPUT=0/RGBA
 			BMP f c16 frames/bar.svg SOFTMASK
