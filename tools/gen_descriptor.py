@@ -13,6 +13,13 @@ colours onto the Etesian dark-mode tokens (design/tokens/tokens.json, AGPL-3.0-o
 import re, sys
 
 FG, FG2, DIS, ACC = 0xFFFFFF, 0xC8C8C8, 0x8C8C8C, 0x4591FF
+# QsnOtherColors rows 16-18 = the background fade under a popup (AknCapServer's AknEikSgcs: row 16's intensity = the black
+# map, row 17's = the white map, row 18 = the popup colour). The 2010 reference has 16 rows only; without these the server
+# sampled a light colour and faded the screen towards WHITE (128..255). Black map 0, white map ~40 %: a dark dim.
+FADE = [0x000000, 0x666666, 0x282828]
+# QsnTextColors #60 (index 59) = "VKB / HWR input field": the pen-input text box is drawn light (the skin has no
+# QgnGrafFepInputBg item), so its text must be dark or typed text is invisible on the touch keypad.
+TEXT_OVERRIDES = {59: 0x282828}
 def lum(c): r, g, b = c >> 16, c >> 8 & 255, c & 255; return (r * 3 + g * 6 + b) // 10
 def hue_accent(c):
     r, g, b = c >> 16, c >> 8 & 255, c & 255
@@ -34,8 +41,13 @@ def main(ref):
     txt = raw.decode('utf-16' if raw[:2] in (b'\xff\xfe', b'\xfe\xff') else 'latin-1').replace('\r', '')
     out = []
     for m in re.finditer(r'COLORTABLE IID=(\w+)\n((?:\s*RGB=0x[0-9a-fA-F]+\n)+)', txt):
-        rows = [int(x, 16) for x in re.findall(r'RGB=(0x[0-9a-fA-F]+)', m.group(2))]
-        out.append('COLORTABLE IID=%s\n%s' % (m.group(1), ''.join('\tRGB=0x%06x\n' % mapc(r) for r in rows) + 'END\n\n'))
+        rows = [mapc(int(x, 16)) for x in re.findall(r'RGB=(0x[0-9a-fA-F]+)', m.group(2))]
+        if m.group(1) == 'QsnOtherColors':
+            rows = (rows + [0x000000] * 16)[:16] + FADE
+        if m.group(1) == 'QsnTextColors':
+            for i, c in TEXT_OVERRIDES.items():
+                rows[i] = c
+        out.append('COLORTABLE IID=%s\n%s' % (m.group(1), ''.join('\tRGB=0x%06x\n' % r for r in rows) + 'END\n\n'))
 
     print(HEADER + ''.join(out) + FOOTER)
 
