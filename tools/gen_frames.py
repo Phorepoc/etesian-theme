@@ -32,6 +32,9 @@ CHROME = {   # the bottom bar and its buttons, popups: dark in both skins (guide
     "TbButton": lit("2A2A2A", "505050"), "TbButtonPressed": PRESSED, "TbButtonInactive": lit("1C1C1C", "343434", ho=0.05, fo=0.8, ro=0.8), "TbButtonMode": lit("1B3C70", ACC, ho=0.10),
     "Popup": lit("1A1A1A", "3A3A3A", ho=0.10, fo=0.96), "PopupHeading": lit("262626", "3A3A3A", ho=0.14), "PopupSub": lit("202020", "3A3A3A", ho=0.08),
     "PopupPreview": lit("1A1A1A", "505050", ho=0.10, fo=0.96), "SetOptFoc": lit("1B3C70", ACC, ho=0.0, fo=0.6, ro=0.9),
+    # the touch keypad keys (ITU-T / VKB): dark grey tiles with a lit top edge; the gaps between keys are the
+    # squircle corners' alpha. Without these items the keypad stretched a fallback gradient over the whole key block
+    "Key": lit("4A4A47", "5E5E5A", ho=0.22), "KeyPressed": PRESSED, "KeyInactive": lit("2E2E2C", "3E3E3B", ho=0.06, fo=0.9, ro=0.9),
 }
 CONTENT_DARK = {   # content surfaces on the dark skin
     "Button": lit("2A2A2A", "505050"), "ButtonPressed": PRESSED, "ButtonInactive": lit("1C1C1C", "343434", ho=0.05, fo=0.8, ro=0.8), "ButtonHighlight": lit("1B3C70", ACC, ho=0.10),
@@ -60,6 +63,7 @@ FRAMES = [
     ("QsnFrInput", "Input"), ("QsnFrInputCharPreview", "InputCharPreview"),
     ("QsnFrPopup", "Popup"), ("QsnFrPopupHeading", "PopupHeading"), ("QsnFrPopupSub", "PopupSub"), ("QsnFrPopupPreview", "PopupPreview"),
     ("QsnFrNotepad", "Notepad"), ("QsnFrSetOptFoc", "SetOptFoc"),
+    ("QsnFrKeypadButtonFrNormal", "Key"), ("QsnFrKeypadButtonFrPressed", "KeyPressed"), ("QsnFrKeypadButtonFrInactive", "KeyInactive"),
 ]
 
 # bar backgrounds: scalable items, a translucent dark bar with a lighter top edge

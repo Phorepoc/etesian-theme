@@ -308,6 +308,39 @@ FRAME IID=QsnFrSetOptFoc
 	c16 frames/chrome_setoptfoc_c.svg SOFTMASK STRETCH
 END
 BITMAP IID=QsnFrSetOptFocCenter c16 frames/chrome_setoptfoc_c.svg SOFTMASK STRETCH
+FRAME IID=QsnFrKeypadButtonFrNormal
+	c16 frames/chrome_key_tl.svg SOFTMASK
+	c16 frames/chrome_key_tr.svg SOFTMASK
+	c16 frames/chrome_key_bl.svg SOFTMASK
+	c16 frames/chrome_key_br.svg SOFTMASK
+	c16 frames/chrome_key_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_key_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_key_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_key_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_key_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrKeypadButtonFrPressed
+	c16 frames/chrome_keypressed_tl.svg SOFTMASK
+	c16 frames/chrome_keypressed_tr.svg SOFTMASK
+	c16 frames/chrome_keypressed_bl.svg SOFTMASK
+	c16 frames/chrome_keypressed_br.svg SOFTMASK
+	c16 frames/chrome_keypressed_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_keypressed_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_keypressed_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_keypressed_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_keypressed_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrKeypadButtonFrInactive
+	c16 frames/chrome_keyinactive_tl.svg SOFTMASK
+	c16 frames/chrome_keyinactive_tr.svg SOFTMASK
+	c16 frames/chrome_keyinactive_bl.svg SOFTMASK
+	c16 frames/chrome_keyinactive_br.svg SOFTMASK
+	c16 frames/chrome_keyinactive_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_keyinactive_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_keyinactive_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_keyinactive_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_keyinactive_c.svg SOFTMASK STRETCH
+END
 SCALABLEITEM IID=QsnBgAreaControlMp INPUT=none OUTPUT=0/RGBA
 	EFFECT UID=0x101F8748 INPUTA=none INPUTB=none OUTPUT=0/RGBA
 			BMP f c16 frames/bar.svg SOFTMASK
