@@ -341,6 +341,72 @@ FRAME IID=QsnFrKeypadButtonFrInactive
 	c16 frames/chrome_keyinactive_r.svg SOFTMASK STRETCH
 	c16 frames/chrome_keyinactive_c.svg SOFTMASK STRETCH
 END
+FRAME IID=QsnFrCale
+	c16 frames/chrome_cale_tl.svg SOFTMASK
+	c16 frames/chrome_cale_tr.svg SOFTMASK
+	c16 frames/chrome_cale_bl.svg SOFTMASK
+	c16 frames/chrome_cale_br.svg SOFTMASK
+	c16 frames/chrome_cale_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_cale_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_cale_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_cale_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_cale_c.svg SOFTMASK STRETCH
+END
+BITMAP IID=QsnFrCaleCenter c16 frames/chrome_cale_c.svg SOFTMASK STRETCH
+FRAME IID=QsnFrCaleHeading
+	c16 frames/chrome_caleheading_tl.svg SOFTMASK
+	c16 frames/chrome_caleheading_tr.svg SOFTMASK
+	c16 frames/chrome_caleheading_bl.svg SOFTMASK
+	c16 frames/chrome_caleheading_br.svg SOFTMASK
+	c16 frames/chrome_caleheading_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_caleheading_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_caleheading_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_caleheading_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_caleheading_c.svg SOFTMASK STRETCH
+END
+BITMAP IID=QsnFrCaleHeadingCenter c16 frames/chrome_caleheading_c.svg SOFTMASK STRETCH
+FRAME IID=QsnFrCaleSide
+	c16 frames/chrome_caleside_tl.svg SOFTMASK
+	c16 frames/chrome_caleside_tr.svg SOFTMASK
+	c16 frames/chrome_caleside_bl.svg SOFTMASK
+	c16 frames/chrome_caleside_br.svg SOFTMASK
+	c16 frames/chrome_caleside_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_caleside_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_caleside_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_caleside_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_caleside_c.svg SOFTMASK STRETCH
+END
+BITMAP IID=QsnFrCaleSideCenter c16 frames/chrome_caleside_c.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafTabActiveL c16 frames/single_qgngraftabactivel.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafTabActiveM c16 frames/single_qgngraftabactivem.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafTabActiveR c16 frames/single_qgngraftabactiver.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafTabPassiveL c16 frames/single_qgngraftabpassivel.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafTabPassiveM c16 frames/single_qgngraftabpassivem.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafTabPassiveR c16 frames/single_qgngraftabpassiver.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollBgTop c16 frames/single_qsncpscrollbgtop.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollBgMiddle c16 frames/single_qsncpscrollbgmiddle.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollBgBottom c16 frames/single_qsncpscrollbgbottom.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHorizontalBgTop c16 frames/single_qsncpscrollhorizontalbgtop.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHorizontalBgMiddle c16 frames/single_qsncpscrollhorizontalbgmiddle.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHorizontalBgBottom c16 frames/single_qsncpscrollhorizontalbgbottom.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollBgTopPressed c16 frames/single_qsncpscrollbgtoppressed.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollBgMiddlePressed c16 frames/single_qsncpscrollbgmiddlepressed.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollBgBottomPressed c16 frames/single_qsncpscrollbgbottompressed.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHorizontalBgTopPressed c16 frames/single_qsncpscrollhorizontalbgtoppressed.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHorizontalBgMiddlePressed c16 frames/single_qsncpscrollhorizontalbgmiddlepressed.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHorizontalBgBottomPressed c16 frames/single_qsncpscrollhorizontalbgbottompressed.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHandleTop c16 frames/single_qsncpscrollhandletop.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHandleMiddle c16 frames/single_qsncpscrollhandlemiddle.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHandleBottom c16 frames/single_qsncpscrollhandlebottom.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHorizontalHandleTop c16 frames/single_qsncpscrollhorizontalhandletop.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHorizontalHandleMiddle c16 frames/single_qsncpscrollhorizontalhandlemiddle.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHorizontalHandleBottom c16 frames/single_qsncpscrollhorizontalhandlebottom.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHandleTopPressed c16 frames/single_qsncpscrollhandletoppressed.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHandleMiddlePressed c16 frames/single_qsncpscrollhandlemiddlepressed.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHandleBottomPressed c16 frames/single_qsncpscrollhandlebottompressed.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHorizontalHandleTopPressed c16 frames/single_qsncpscrollhorizontalhandletoppressed.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHorizontalHandleMiddlePressed c16 frames/single_qsncpscrollhorizontalhandlemiddlepressed.svg SOFTMASK STRETCH
+BITMAP IID=QsnCpScrollHorizontalHandleBottomPressed c16 frames/single_qsncpscrollhorizontalhandlebottompressed.svg SOFTMASK STRETCH
 SCALABLEITEM IID=QsnBgAreaControlMp INPUT=none OUTPUT=0/RGBA
 	EFFECT UID=0x101F8748 INPUTA=none INPUTB=none OUTPUT=0/RGBA
 			BMP f c16 frames/bar.svg SOFTMASK

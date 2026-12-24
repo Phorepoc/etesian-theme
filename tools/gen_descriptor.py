@@ -19,7 +19,22 @@ FG, FG2, DIS, ACC = 0xFFFFFF, 0xC8C8C8, 0x8C8C8C, 0x4591FF
 FADE = [0x000000, 0x666666, 0x282828]
 # QsnTextColors #60 (index 59) = "VKB / HWR input field": the pen-input text box is drawn light (the skin has no
 # QgnGrafFepInputBg item), so its text must be dark or typed text is invisible on the touch keypad.
-TEXT_OVERRIDES = {59: 0x282828}
+TEXT_OVERRIDES = {59: 0x282828, 3: FG2}
+# text #4 (above) and icon #9 = the inactive tab: dark in the reference, whose tabs are light; ours are dark (gen_frames.py)
+ICON_OVERRIDES = {8: FG2}
+# The rows the 2010 reference does not have (AknsConstants.h goes on after them). The skin server completes a shorter table with
+# the DEFAULT skin's rows (AknsSrvChunkMaintainer.cpp DoMergeColorTableDefinitionL), and those belong to a light skin: dark text on
+# dark buttons, a dark "today" in the calendar, a white veil over the top of a wallpaper.
+REST = {
+    # 20 handwriting trace, 21 cover flow gradient, 22 e-mail header, 23 veil under the home screen's status area,
+    # 24 the calendar's "today" cell, 25 pressed tab
+    "QsnOtherColors": (19, [FG, 0x000000, 0x282828, 0x000000, ACC, ACC]),
+    # 74 visited link, 75 home screen widgets, 76 key lock in a call, 77 task switcher, 78 focused item without a highlight, 79 form
+    # field highlight, 80 button, 81 e-mail header, 82 answer, 83 reject, 84 pressed button, 85 the calendar's "today" number
+    "QsnTextColors": (73, [FG2, FG, FG, FG, ACC, ACC, FG, FG, FG, FG, FG, FG]),
+    "QsnLineColors": (14, [0x333333]),    # 15 separator between touch list rows
+    "QsnIconColors": (31, [FG, ACC]),     # 32, 33 virtual rocker, normal and highlighted
+}
 def lum(c): r, g, b = c >> 16, c >> 8 & 255, c & 255; return (r * 3 + g * 6 + b) // 10
 def hue_accent(c):
     r, g, b = c >> 16, c >> 8 & 255, c & 255
@@ -44,9 +59,12 @@ def main(ref):
         rows = [mapc(int(x, 16)) for x in re.findall(r'RGB=(0x[0-9a-fA-F]+)', m.group(2))]
         if m.group(1) == 'QsnOtherColors':
             rows = (rows + [0x000000] * 16)[:16] + FADE
-        if m.group(1) == 'QsnTextColors':
-            for i, c in TEXT_OVERRIDES.items():
-                rows[i] = c
+        for i, c in {'QsnTextColors': TEXT_OVERRIDES, 'QsnIconColors': ICON_OVERRIDES}.get(m.group(1), {}).items():
+            rows[i] = c
+        if m.group(1) in REST:
+            n, rest = REST[m.group(1)]
+            assert len(rows) == n, (m.group(1), len(rows))
+            rows += rest
         out.append('COLORTABLE IID=%s\n%s' % (m.group(1), ''.join('\tRGB=0x%06x\n' % r for r in rows) + 'END\n\n'))
 
     print(HEADER + ''.join(out) + FOOTER)
@@ -71,6 +89,9 @@ IDLE = 'BITMAP IID=QsnBgScreenIdle c24 wallpapers/etesian-aurora.bmp STRETCH\n\n
 IDLE += ''.join(('SCALABLEITEM IID=%s INPUT=none OUTPUT=0/RGB\n\tEFFECT UID=0x101F8748 INPUTA=none INPUTB=none OUTPUT=0/RGBA\n'
                  '\t\t\tBMP f c24 wallpapers/etesian-aurora-dim-navi.bmp\n\t\t\tINT ms 0\n\t\tEND\nEND\n\n') % i
                 for i in ('QsnBgNavipaneSolid', 'QsnBgNavipaneWipe'))
+# the flat title bar (home screen sub-pages: widget catalogue, wallpaper picker): without this item the stock skin's half-transparent
+# grey frame was drawn over the wallpaper set last. One opaque piece, as in Haze: the dimmed wallpaper's rows 0-42, the rows it covers
+IDLE += 'BITMAP IID=QsnFrStatusFlat c24 wallpapers/etesian-aurora-dim-top.bmp STRETCH\n\n'
 # every other screen (the app menu, apps): the same wallpaper at 40 % brightness
 # (scalable items: the app menu asks for QsnBgScreen as one and ignores a plain BITMAP -- it drew white)
 DIM = ''.join(('SCALABLEITEM IID=%s INPUT=none OUTPUT=0/RGB\n\tEFFECT UID=0x101F8748 INPUTA=none INPUTB=none OUTPUT=0/RGBA\n'

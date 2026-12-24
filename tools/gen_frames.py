@@ -35,6 +35,9 @@ CHROME = {   # the bottom bar and its buttons, popups: dark in both skins (guide
     # the touch keypad keys (ITU-T / VKB): dark grey tiles with a lit top edge; the gaps between keys are the
     # squircle corners' alpha. Without these items the keypad stretched a fallback gradient over the whole key block
     "Key": lit("4A4A47", "5E5E5A", ho=0.22), "KeyPressed": PRESSED, "KeyInactive": lit("2E2E2C", "3E3E3B", ho=0.06, fo=0.9, ro=0.9),
+    # the calendar's month and week views: the grid's sheet, the weekday row on top, the week numbers at the side. The stock
+    # frames are light and half transparent: white weekday letters on light grey
+    "Cale": lit("1A1A1A", "3A3A3A", ho=0.0, fo=0.7), "CaleHeading": lit("2A2A2A", "3A3A3A", ho=0.10), "CaleSide": lit("222222", "3A3A3A", ho=0.0),
 }
 CONTENT_DARK = {   # content surfaces on the dark skin
     "Button": lit("2A2A2A", "505050"), "ButtonPressed": PRESSED, "ButtonInactive": lit("1C1C1C", "343434", ho=0.05, fo=0.8, ro=0.8), "ButtonHighlight": lit("1B3C70", ACC, ho=0.10),
@@ -64,6 +67,7 @@ FRAMES = [
     ("QsnFrPopup", "Popup"), ("QsnFrPopupHeading", "PopupHeading"), ("QsnFrPopupSub", "PopupSub"), ("QsnFrPopupPreview", "PopupPreview"),
     ("QsnFrNotepad", "Notepad"), ("QsnFrSetOptFoc", "SetOptFoc"),
     ("QsnFrKeypadButtonFrNormal", "Key"), ("QsnFrKeypadButtonFrPressed", "KeyPressed"), ("QsnFrKeypadButtonFrInactive", "KeyInactive"),
+    ("QsnFrCale", "Cale"), ("QsnFrCaleHeading", "CaleHeading"), ("QsnFrCaleSide", "CaleSide"),
 ]
 
 # bar backgrounds: scalable items, a translucent dark bar with a lighter top edge
@@ -133,8 +137,46 @@ def piece(name, st):
 CENTRES = {"QgnFrSctrlSkButton": "QgnFrSctrlSkButtonCenter", "QgnFrSctrlSkButtonPressed": "QgnFrSctrlSkButtonCenterPressed"}
 CENTRES.update({iid: iid + "Center" for iid in ("QsnFrButtonTb", "QgnFrSctrlButton", "QsnFrList", "QsnFrGrid", "QsnFrInput",
                                                  "QsnFrInputCharPreview", "QsnFrPopup", "QsnFrPopupHeading", "QsnFrNotepad",
-                                                 "QsnFrSetOptFoc")})
+                                                 "QsnFrSetOptFoc", "QsnFrCale", "QsnFrCaleHeading", "QsnFrCaleSide")})
 ORDER = ["tl", "tr", "bl", "br", "t", "b", "l", "r", "c"]
+
+
+def pic(w, h, body):
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny" preserveAspectRatio="none" width="%g" height="%g" '
+            'viewBox="0 0 %g %g">\n%s</svg>\n' % (w, h, w, h, body))
+
+
+def singles():
+    """Tabs and scroll bars: single pictures, each stretched to its area; {item: svg}. The geometry is the platform's (the 2010 themes):
+    a tab's end pieces are 77.5 x 100 with the tab in the inner 40.5 and nothing in the overhang; a scroll bar piece is 100 x 100
+    with the bar in the middle 50 and rounded ends that begin at 16."""
+    out = {}
+    for state, fill, line in (("Active", "2E2E2E", ACC), ("Passive", "1A1A1A", None)):
+        w, a, r = 77.5, 37.0, 12.0
+        for side in "LMR":
+            if side == "M":
+                b = rect(0, 3, 62.5, 97, fill, 1.0) + (rect(0, 92, 62.5, 8, line, 1.0) if line else "")
+                out["QgnGrafTab%sM" % state] = pic(62.5, 100, b)
+                continue
+            X = (lambda x: x) if side == "L" else (lambda x: w - x)
+            b = '<path d="M%g,100 L%g,%g C%g,%g %g,3 %g,3 L%g,3 L%g,100 Z" fill="#%s"/>\n' % (X(a), X(a), 3 + r, X(a), 3 + r * 0.34, X(a + r * 0.34), X(a + r), X(w), X(w), fill)
+            if line:
+                b += rect(min(X(a), X(w)), 92, w - a, 8, line, 1.0)
+            out["QgnGrafTab%s%s" % (state, side)] = pic(w, 100, b)
+    for part, col, op in (("Bg", "2A2A2A", 0.7), ("BgPressed", "2A2A2A", 0.7), ("Handle", "8C8C8C", 1.0), ("HandlePressed", ACC, 1.0)):
+        name, pressed = part.replace("Pressed", ""), "Pressed" if part.endswith("Pressed") else ""
+        for hor in ("", "Horizontal"):
+            def shape(end):
+                # vertical: the bar's upper end; the lower end mirrored; horizontal: x and y exchanged
+                def P(x, y):
+                    y = 100 - y if end == "Bottom" else y
+                    return "%g,%g" % ((y, x) if hor else (x, y))
+                if end == "Middle":
+                    return "M%s L%s L%s L%s Z" % (P(25, 0), P(75, 0), P(75, 100), P(25, 100))
+                return "M%s L%s C%s %s %s C%s %s %s L%s Z" % (P(25, 100), P(25, 41), P(25, 27), P(36, 16), P(50, 16), P(64, 16), P(75, 27), P(75, 41), P(75, 100))
+            for end in ("Top", "Middle", "Bottom"):
+                out["QsnCpScroll%s%s%s%s" % (hor, name, end, pressed)] = pic(100, 100, '<path d="%s" fill="#%s" fill-opacity="%g"/>\n' % (shape(end), col, op))
+    return out
 
 
 def main():
@@ -160,6 +202,10 @@ def main():
                 # the separate centre item (DrawFrame(.., frameID, centerID)): a single image, the frame's own centre
                 # piece -- as the default skin defines it; without it the stock centre shows through
                 inc.append("BITMAP IID=%s c16 frames/%s_%s_c.svg SOFTMASK STRETCH" % (CENTRES[iid], mode if fam in content else "chrome", fam.lower()))
+        for iid, text in singles().items():
+            fn = "frames/single_%s.svg" % iid.lower()
+            open(os.path.join(OUT, os.path.basename(fn)), "w", newline=nl).write(text)
+            inc.append("BITMAP IID=%s c16 %s SOFTMASK STRETCH" % (iid, fn))
         body = rect(0, 0, S, S, BAR["fill"], BAR["fo"]) + rect(0, 0, S, 1, BAR["edge"], BAR["eo"])
         open(os.path.join(OUT, "bar.svg"), "w", newline=nl).write(svg(body))
         t = chr(9)

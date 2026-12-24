@@ -69,4 +69,5 @@ Every application, folder and shortcut icon of the theme is a scalable (SVG) dra
 see above).
 
 skin/wallpapers/etesian-aurora.bmp: the "Etesian Aurora" wallpaper of etesian-ui (os/src/etesianhome/data/wallpapers, drawn by its
-tools/gen_wallpapers.py; AGPL-3.0-only, an original work of the Phorepoc project), scaled to 360 x 640.
+tools/gen_wallpapers.py; AGPL-3.0-only, an original work of the Phorepoc project), scaled to 360 x 640. Its darker copies in the
+same directory (etesian-aurora-dim*.bmp: whole screen, title bar and navigation bar strips) are made from it.
