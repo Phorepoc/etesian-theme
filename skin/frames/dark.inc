@@ -377,6 +377,358 @@ FRAME IID=QsnFrCaleSide
 	c16 frames/chrome_caleside_c.svg SOFTMASK STRETCH
 END
 BITMAP IID=QsnFrCaleSideCenter c16 frames/chrome_caleside_c.svg SOFTMASK STRETCH
+FRAME IID=QsnFrButtonNormalAnswer
+	c16 frames/chrome_answer_tl.svg SOFTMASK
+	c16 frames/chrome_answer_tr.svg SOFTMASK
+	c16 frames/chrome_answer_bl.svg SOFTMASK
+	c16 frames/chrome_answer_br.svg SOFTMASK
+	c16 frames/chrome_answer_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_answer_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_answer_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_answer_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_answer_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrButtonHighlightAnswer
+	c16 frames/chrome_answerhighlight_tl.svg SOFTMASK
+	c16 frames/chrome_answerhighlight_tr.svg SOFTMASK
+	c16 frames/chrome_answerhighlight_bl.svg SOFTMASK
+	c16 frames/chrome_answerhighlight_br.svg SOFTMASK
+	c16 frames/chrome_answerhighlight_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_answerhighlight_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_answerhighlight_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_answerhighlight_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_answerhighlight_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrButtonPressedAnswer
+	c16 frames/chrome_answerpressed_tl.svg SOFTMASK
+	c16 frames/chrome_answerpressed_tr.svg SOFTMASK
+	c16 frames/chrome_answerpressed_bl.svg SOFTMASK
+	c16 frames/chrome_answerpressed_br.svg SOFTMASK
+	c16 frames/chrome_answerpressed_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_answerpressed_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_answerpressed_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_answerpressed_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_answerpressed_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrButtonInactiveAnswer
+	c16 frames/chrome_answerinactive_tl.svg SOFTMASK
+	c16 frames/chrome_answerinactive_tr.svg SOFTMASK
+	c16 frames/chrome_answerinactive_bl.svg SOFTMASK
+	c16 frames/chrome_answerinactive_br.svg SOFTMASK
+	c16 frames/chrome_answerinactive_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_answerinactive_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_answerinactive_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_answerinactive_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_answerinactive_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrButtonNormalReject
+	c16 frames/chrome_reject_tl.svg SOFTMASK
+	c16 frames/chrome_reject_tr.svg SOFTMASK
+	c16 frames/chrome_reject_bl.svg SOFTMASK
+	c16 frames/chrome_reject_br.svg SOFTMASK
+	c16 frames/chrome_reject_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_reject_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_reject_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_reject_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_reject_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrButtonHighlightReject
+	c16 frames/chrome_rejecthighlight_tl.svg SOFTMASK
+	c16 frames/chrome_rejecthighlight_tr.svg SOFTMASK
+	c16 frames/chrome_rejecthighlight_bl.svg SOFTMASK
+	c16 frames/chrome_rejecthighlight_br.svg SOFTMASK
+	c16 frames/chrome_rejecthighlight_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_rejecthighlight_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_rejecthighlight_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_rejecthighlight_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_rejecthighlight_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrButtonPressedReject
+	c16 frames/chrome_rejectpressed_tl.svg SOFTMASK
+	c16 frames/chrome_rejectpressed_tr.svg SOFTMASK
+	c16 frames/chrome_rejectpressed_bl.svg SOFTMASK
+	c16 frames/chrome_rejectpressed_br.svg SOFTMASK
+	c16 frames/chrome_rejectpressed_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_rejectpressed_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_rejectpressed_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_rejectpressed_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_rejectpressed_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrButtonInactiveReject
+	c16 frames/chrome_rejectinactive_tl.svg SOFTMASK
+	c16 frames/chrome_rejectinactive_tr.svg SOFTMASK
+	c16 frames/chrome_rejectinactive_bl.svg SOFTMASK
+	c16 frames/chrome_rejectinactive_br.svg SOFTMASK
+	c16 frames/chrome_rejectinactive_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_rejectinactive_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_rejectinactive_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_rejectinactive_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_rejectinactive_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrButtonNormalHold
+	c16 frames/dark_button_tl.svg SOFTMASK
+	c16 frames/dark_button_tr.svg SOFTMASK
+	c16 frames/dark_button_bl.svg SOFTMASK
+	c16 frames/dark_button_br.svg SOFTMASK
+	c16 frames/dark_button_t.svg SOFTMASK STRETCH
+	c16 frames/dark_button_b.svg SOFTMASK STRETCH
+	c16 frames/dark_button_l.svg SOFTMASK STRETCH
+	c16 frames/dark_button_r.svg SOFTMASK STRETCH
+	c16 frames/dark_button_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrButtonHighlightHold
+	c16 frames/dark_buttonhighlight_tl.svg SOFTMASK
+	c16 frames/dark_buttonhighlight_tr.svg SOFTMASK
+	c16 frames/dark_buttonhighlight_bl.svg SOFTMASK
+	c16 frames/dark_buttonhighlight_br.svg SOFTMASK
+	c16 frames/dark_buttonhighlight_t.svg SOFTMASK STRETCH
+	c16 frames/dark_buttonhighlight_b.svg SOFTMASK STRETCH
+	c16 frames/dark_buttonhighlight_l.svg SOFTMASK STRETCH
+	c16 frames/dark_buttonhighlight_r.svg SOFTMASK STRETCH
+	c16 frames/dark_buttonhighlight_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrButtonPressedHold
+	c16 frames/dark_buttonpressed_tl.svg SOFTMASK
+	c16 frames/dark_buttonpressed_tr.svg SOFTMASK
+	c16 frames/dark_buttonpressed_bl.svg SOFTMASK
+	c16 frames/dark_buttonpressed_br.svg SOFTMASK
+	c16 frames/dark_buttonpressed_t.svg SOFTMASK STRETCH
+	c16 frames/dark_buttonpressed_b.svg SOFTMASK STRETCH
+	c16 frames/dark_buttonpressed_l.svg SOFTMASK STRETCH
+	c16 frames/dark_buttonpressed_r.svg SOFTMASK STRETCH
+	c16 frames/dark_buttonpressed_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrButtonInactiveHold
+	c16 frames/dark_buttoninactive_tl.svg SOFTMASK
+	c16 frames/dark_buttoninactive_tr.svg SOFTMASK
+	c16 frames/dark_buttoninactive_bl.svg SOFTMASK
+	c16 frames/dark_buttoninactive_br.svg SOFTMASK
+	c16 frames/dark_buttoninactive_t.svg SOFTMASK STRETCH
+	c16 frames/dark_buttoninactive_b.svg SOFTMASK STRETCH
+	c16 frames/dark_buttoninactive_l.svg SOFTMASK STRETCH
+	c16 frames/dark_buttoninactive_r.svg SOFTMASK STRETCH
+	c16 frames/dark_buttoninactive_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrButtonLatchdown
+	c16 frames/dark_buttonhighlight_tl.svg SOFTMASK
+	c16 frames/dark_buttonhighlight_tr.svg SOFTMASK
+	c16 frames/dark_buttonhighlight_bl.svg SOFTMASK
+	c16 frames/dark_buttonhighlight_br.svg SOFTMASK
+	c16 frames/dark_buttonhighlight_t.svg SOFTMASK STRETCH
+	c16 frames/dark_buttonhighlight_b.svg SOFTMASK STRETCH
+	c16 frames/dark_buttonhighlight_l.svg SOFTMASK STRETCH
+	c16 frames/dark_buttonhighlight_r.svg SOFTMASK STRETCH
+	c16 frames/dark_buttonhighlight_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrButtonTpNormal
+	c16 frames/dark_button_tl.svg SOFTMASK
+	c16 frames/dark_button_tr.svg SOFTMASK
+	c16 frames/dark_button_bl.svg SOFTMASK
+	c16 frames/dark_button_br.svg SOFTMASK
+	c16 frames/dark_button_t.svg SOFTMASK STRETCH
+	c16 frames/dark_button_b.svg SOFTMASK STRETCH
+	c16 frames/dark_button_l.svg SOFTMASK STRETCH
+	c16 frames/dark_button_r.svg SOFTMASK STRETCH
+	c16 frames/dark_button_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrButtonTpPressed
+	c16 frames/dark_buttonpressed_tl.svg SOFTMASK
+	c16 frames/dark_buttonpressed_tr.svg SOFTMASK
+	c16 frames/dark_buttonpressed_bl.svg SOFTMASK
+	c16 frames/dark_buttonpressed_br.svg SOFTMASK
+	c16 frames/dark_buttonpressed_t.svg SOFTMASK STRETCH
+	c16 frames/dark_buttonpressed_b.svg SOFTMASK STRETCH
+	c16 frames/dark_buttonpressed_l.svg SOFTMASK STRETCH
+	c16 frames/dark_buttonpressed_r.svg SOFTMASK STRETCH
+	c16 frames/dark_buttonpressed_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrButtonTpInactive
+	c16 frames/dark_buttoninactive_tl.svg SOFTMASK
+	c16 frames/dark_buttoninactive_tr.svg SOFTMASK
+	c16 frames/dark_buttoninactive_bl.svg SOFTMASK
+	c16 frames/dark_buttoninactive_br.svg SOFTMASK
+	c16 frames/dark_buttoninactive_t.svg SOFTMASK STRETCH
+	c16 frames/dark_buttoninactive_b.svg SOFTMASK STRETCH
+	c16 frames/dark_buttoninactive_l.svg SOFTMASK STRETCH
+	c16 frames/dark_buttoninactive_r.svg SOFTMASK STRETCH
+	c16 frames/dark_buttoninactive_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrNotepadCont
+	c16 frames/dark_notepad_tl.svg SOFTMASK
+	c16 frames/dark_notepad_tr.svg SOFTMASK
+	c16 frames/dark_notepad_bl.svg SOFTMASK
+	c16 frames/dark_notepad_br.svg SOFTMASK
+	c16 frames/dark_notepad_t.svg SOFTMASK STRETCH
+	c16 frames/dark_notepad_b.svg SOFTMASK STRETCH
+	c16 frames/dark_notepad_l.svg SOFTMASK STRETCH
+	c16 frames/dark_notepad_r.svg SOFTMASK STRETCH
+	c16 frames/dark_notepad_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrCalcPaper
+	c16 frames/chrome_paper_tl.svg SOFTMASK
+	c16 frames/chrome_paper_tr.svg SOFTMASK
+	c16 frames/chrome_paper_bl.svg SOFTMASK
+	c16 frames/chrome_paper_br.svg SOFTMASK
+	c16 frames/chrome_paper_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_paper_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_paper_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_paper_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_paper_c.svg SOFTMASK STRETCH
+END
+BITMAP IID=QsnFrCalcPaperCenter c16 frames/chrome_paper_c.svg SOFTMASK STRETCH
+FRAME IID=QsnFrSetOpt
+	c16 frames/chrome_setopt_tl.svg SOFTMASK
+	c16 frames/chrome_setopt_tr.svg SOFTMASK
+	c16 frames/chrome_setopt_bl.svg SOFTMASK
+	c16 frames/chrome_setopt_br.svg SOFTMASK
+	c16 frames/chrome_setopt_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_setopt_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_setopt_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_setopt_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_setopt_c.svg SOFTMASK STRETCH
+END
+BITMAP IID=QsnFrSetOptCenter c16 frames/chrome_setopt_c.svg SOFTMASK STRETCH
+FRAME IID=QsnFrHome
+	c16 frames/dark_grid_tl.svg SOFTMASK
+	c16 frames/dark_grid_tr.svg SOFTMASK
+	c16 frames/dark_grid_bl.svg SOFTMASK
+	c16 frames/dark_grid_br.svg SOFTMASK
+	c16 frames/dark_grid_t.svg SOFTMASK STRETCH
+	c16 frames/dark_grid_b.svg SOFTMASK STRETCH
+	c16 frames/dark_grid_l.svg SOFTMASK STRETCH
+	c16 frames/dark_grid_r.svg SOFTMASK STRETCH
+	c16 frames/dark_grid_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrHomePressed
+	c16 frames/dark_gridpressed_tl.svg SOFTMASK
+	c16 frames/dark_gridpressed_tr.svg SOFTMASK
+	c16 frames/dark_gridpressed_bl.svg SOFTMASK
+	c16 frames/dark_gridpressed_br.svg SOFTMASK
+	c16 frames/dark_gridpressed_t.svg SOFTMASK STRETCH
+	c16 frames/dark_gridpressed_b.svg SOFTMASK STRETCH
+	c16 frames/dark_gridpressed_l.svg SOFTMASK STRETCH
+	c16 frames/dark_gridpressed_r.svg SOFTMASK STRETCH
+	c16 frames/dark_gridpressed_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QgnGrafPopupTrans
+	c16 frames/chrome_popup_tl.svg SOFTMASK
+	c16 frames/chrome_popup_tr.svg SOFTMASK
+	c16 frames/chrome_popup_bl.svg SOFTMASK
+	c16 frames/chrome_popup_br.svg SOFTMASK
+	c16 frames/chrome_popup_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_popup_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_popup_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_popup_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_popup_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrCall2Bubble
+	c16 frames/chrome_call_tl.svg SOFTMASK
+	c16 frames/chrome_call_tr.svg SOFTMASK
+	c16 frames/chrome_call_bl.svg SOFTMASK
+	c16 frames/chrome_call_br.svg SOFTMASK
+	c16 frames/chrome_call_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrCall2BubbleFirst
+	c16 frames/chrome_call_tl.svg SOFTMASK
+	c16 frames/chrome_call_tr.svg SOFTMASK
+	c16 frames/chrome_call_bl.svg SOFTMASK
+	c16 frames/chrome_call_br.svg SOFTMASK
+	c16 frames/chrome_call_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrCall2BubbleSecond
+	c16 frames/chrome_call_tl.svg SOFTMASK
+	c16 frames/chrome_call_tr.svg SOFTMASK
+	c16 frames/chrome_call_bl.svg SOFTMASK
+	c16 frames/chrome_call_br.svg SOFTMASK
+	c16 frames/chrome_call_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrCall2Rect
+	c16 frames/chrome_call_tl.svg SOFTMASK
+	c16 frames/chrome_call_tr.svg SOFTMASK
+	c16 frames/chrome_call_bl.svg SOFTMASK
+	c16 frames/chrome_call_br.svg SOFTMASK
+	c16 frames/chrome_call_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrCall3Rect
+	c16 frames/chrome_call_tl.svg SOFTMASK
+	c16 frames/chrome_call_tr.svg SOFTMASK
+	c16 frames/chrome_call_bl.svg SOFTMASK
+	c16 frames/chrome_call_br.svg SOFTMASK
+	c16 frames/chrome_call_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_call_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrCall2BubbleFirstDisconn
+	c16 frames/chrome_callended_tl.svg SOFTMASK
+	c16 frames/chrome_callended_tr.svg SOFTMASK
+	c16 frames/chrome_callended_bl.svg SOFTMASK
+	c16 frames/chrome_callended_br.svg SOFTMASK
+	c16 frames/chrome_callended_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_callended_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_callended_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_callended_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_callended_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrCall2BubbleSecondDisconn
+	c16 frames/chrome_callended_tl.svg SOFTMASK
+	c16 frames/chrome_callended_tr.svg SOFTMASK
+	c16 frames/chrome_callended_bl.svg SOFTMASK
+	c16 frames/chrome_callended_br.svg SOFTMASK
+	c16 frames/chrome_callended_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_callended_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_callended_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_callended_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_callended_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrCall2RectDisconn
+	c16 frames/chrome_callended_tl.svg SOFTMASK
+	c16 frames/chrome_callended_tr.svg SOFTMASK
+	c16 frames/chrome_callended_bl.svg SOFTMASK
+	c16 frames/chrome_callended_br.svg SOFTMASK
+	c16 frames/chrome_callended_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_callended_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_callended_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_callended_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_callended_c.svg SOFTMASK STRETCH
+END
+FRAME IID=QsnFrCall3RectDisconn
+	c16 frames/chrome_callended_tl.svg SOFTMASK
+	c16 frames/chrome_callended_tr.svg SOFTMASK
+	c16 frames/chrome_callended_bl.svg SOFTMASK
+	c16 frames/chrome_callended_br.svg SOFTMASK
+	c16 frames/chrome_callended_t.svg SOFTMASK STRETCH
+	c16 frames/chrome_callended_b.svg SOFTMASK STRETCH
+	c16 frames/chrome_callended_l.svg SOFTMASK STRETCH
+	c16 frames/chrome_callended_r.svg SOFTMASK STRETCH
+	c16 frames/chrome_callended_c.svg SOFTMASK STRETCH
+END
+BMPANIM IID=QgnGrafBarWaitAnim INTERVAL=125 MODE=play
+	TIME=125 c16 frames/single_qgngrafbarwaitanim_1.svg SOFTMASK STRETCH
+	TIME=125 c16 frames/single_qgngrafbarwaitanim_2.svg SOFTMASK STRETCH
+	TIME=125 c16 frames/single_qgngrafbarwaitanim_3.svg SOFTMASK STRETCH
+	TIME=125 c16 frames/single_qgngrafbarwaitanim_4.svg SOFTMASK STRETCH
+	TIME=125 c16 frames/single_qgngrafbarwaitanim_5.svg SOFTMASK STRETCH
+	TIME=125 c16 frames/single_qgngrafbarwaitanim_6.svg SOFTMASK STRETCH
+	TIME=125 c16 frames/single_qgngrafbarwaitanim_7.svg SOFTMASK STRETCH
+END
 BITMAP IID=QgnGrafTabActiveL c16 frames/single_qgngraftabactivel.svg SOFTMASK STRETCH
 BITMAP IID=QgnGrafTabActiveM c16 frames/single_qgngraftabactivem.svg SOFTMASK STRETCH
 BITMAP IID=QgnGrafTabActiveR c16 frames/single_qgngraftabactiver.svg SOFTMASK STRETCH
@@ -407,6 +759,54 @@ BITMAP IID=QsnCpScrollHandleBottomPressed c16 frames/single_qsncpscrollhandlebot
 BITMAP IID=QsnCpScrollHorizontalHandleTopPressed c16 frames/single_qsncpscrollhorizontalhandletoppressed.svg SOFTMASK STRETCH
 BITMAP IID=QsnCpScrollHorizontalHandleMiddlePressed c16 frames/single_qsncpscrollhorizontalhandlemiddlepressed.svg SOFTMASK STRETCH
 BITMAP IID=QsnCpScrollHorizontalHandleBottomPressed c16 frames/single_qsncpscrollhorizontalhandlebottompressed.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafCalcPaper c16 frames/single_qgngrafcalcpaper.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrPopupCenterSubmenu c16 frames/single_qsnfrpopupcentersubmenu.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrCalcDisplaySideL c16 frames/single_qsnfrcalcdisplaysidel.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafBarFrameSideL c16 frames/single_qgngrafbarframesidel.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrCalcDisplayCenter c16 frames/single_qsnfrcalcdisplaycenter.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafBarFrameCenter c16 frames/single_qgngrafbarframecenter.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrCalcDisplaySideR c16 frames/single_qsnfrcalcdisplaysider.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafBarFrameSideR c16 frames/single_qgngrafbarframesider.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrInputPreviewSideL c16 frames/single_qsnfrinputpreviewsidel.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrInputPreviewMiddle c16 frames/single_qsnfrinputpreviewmiddle.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrInputPreviewSideR c16 frames/single_qsnfrinputpreviewsider.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrItutButtonCandiSideL c16 frames/single_qsnfritutbuttoncandisidel.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrItutButtonCandiMiddle c16 frames/single_qsnfritutbuttoncandimiddle.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrItutButtonCandiSideR c16 frames/single_qsnfritutbuttoncandisider.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrItutButtonCandiPressedSideL c16 frames/single_qsnfritutbuttoncandipressedsidel.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrItutButtonCandiPressedMiddle c16 frames/single_qsnfritutbuttoncandipressedmiddle.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrItutButtonCandiPressedSideR c16 frames/single_qsnfritutbuttoncandipressedsider.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrItutButtonComposeSideL c16 frames/single_qsnfritutbuttoncomposesidel.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrItutButtonComposeMiddle c16 frames/single_qsnfritutbuttoncomposemiddle.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrItutButtonComposeSideR c16 frames/single_qsnfritutbuttoncomposesider.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrItutButtonComposePressedSideL c16 frames/single_qsnfritutbuttoncomposepressedsidel.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrItutButtonComposePressedMiddle c16 frames/single_qsnfritutbuttoncomposepressedmiddle.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrItutButtonComposePressedSideR c16 frames/single_qsnfritutbuttoncomposepressedsider.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrKeypadButtonNormal c16 frames/single_qsnfrkeypadbuttonnormal.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrKeypadButtonPressed c16 frames/single_qsnfrkeypadbuttonpressed.svg SOFTMASK STRETCH
+BITMAP IID=QsnFrKeypadButtonInactive c16 frames/single_qsnfrkeypadbuttoninactive.svg SOFTMASK STRETCH
+BITMAP IID=QgnFrSctrlButtonCenterPressed c16 frames/single_qgnfrsctrlbuttoncenterpressed.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafBgTouchHorizontal c16 frames/single_qgngrafbgtouchhorizontal.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafBgTouchVertical c16 frames/single_qgngrafbgtouchvertical.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafBarProgress c16 frames/single_qgngrafbarprogress.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafBarWaitIdle c16 frames/single_qgngrafbarwaitidle.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafNsliderMiddle c16 frames/single_qgngrafnslidermiddle.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafNsliderEndLeft c16 frames/single_qgngrafnsliderendleft.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafNsliderEndRight c16 frames/single_qgngrafnsliderendright.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafNsliderVerticalMiddle c16 frames/single_qgngrafnsliderverticalmiddle.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafNsliderVerticalTop c16 frames/single_qgngrafnsliderverticaltop.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafNsliderVerticalBottom c16 frames/single_qgngrafnsliderverticalbottom.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafNsliderTickMajor c16 frames/single_qgngrafnslidertickmajor.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafNsliderTickMinor c16 frames/single_qgngrafnslidertickminor.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafNsliderVerticalTickMajor c16 frames/single_qgngrafnsliderverticaltickmajor.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafNsliderVerticalTickMinor c16 frames/single_qgngrafnsliderverticaltickminor.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafNsliderMarker c16 frames/single_qgngrafnslidermarker.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafNsliderMarkerSelected c16 frames/single_qgngrafnslidermarkerselected.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafNsliderVerticalMarker c16 frames/single_qgngrafnsliderverticalmarker.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafScrollArrowUp c16 frames/single_qgngrafscrollarrowup.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafScrollArrowDown c16 frames/single_qgngrafscrollarrowdown.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafScrollArrowLeft c16 frames/single_qgngrafscrollarrowleft.svg SOFTMASK STRETCH
+BITMAP IID=QgnGrafScrollArrowRight c16 frames/single_qgngrafscrollarrowright.svg SOFTMASK STRETCH
 SCALABLEITEM IID=QsnBgAreaControlMp INPUT=none OUTPUT=0/RGBA
 	EFFECT UID=0x101F8748 INPUTA=none INPUTB=none OUTPUT=0/RGBA
 			BMP f c16 frames/bar.svg SOFTMASK

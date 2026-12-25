@@ -37,13 +37,19 @@ CHROME = {   # the bottom bar and its buttons, popups: dark in both skins (guide
     "Key": lit("4A4A47", "5E5E5A", ho=0.22), "KeyPressed": PRESSED, "KeyInactive": lit("2E2E2C", "3E3E3B", ho=0.06, fo=0.9, ro=0.9),
     # the calendar's month and week views: the grid's sheet, the weekday row on top, the week numbers at the side. The stock
     # frames are light and half transparent: white weekday letters on light grey
+    # a call's buttons: green answers, red rejects, hold looks like a plain button
+    "Answer": lit("1F7A36", "2FA84C", ho=0.22), "AnswerHighlight": lit("1F7A36", "FFFFFF", ho=0.22), "AnswerPressed": lit("14532A", "2FA84C", ho=0.10), "AnswerInactive": lit("1A2A1E", "2A4030", ho=0.05, fo=0.8, ro=0.8),
+    "Reject": lit("9A2222", "CC3A3A", ho=0.22), "RejectHighlight": lit("9A2222", "FFFFFF", ho=0.22), "RejectPressed": lit("661616", "CC3A3A", ho=0.10), "RejectInactive": lit("2C1A1A", "442A2A", ho=0.05, fo=0.8, ro=0.8),
+    "SetOpt": lit("202020", "505050", ho=0.0),      # a setting page's list or slider
+    "Call": lit("292929", "505050", ho=0.14), "CallEnded": lit("181818", "3A3A3A", ho=0.06),
+    "Paper": lit("101010", "3A3A3A", ho=0.0),       # the calculator's roll of results
     "Cale": lit("1A1A1A", "3A3A3A", ho=0.0, fo=0.7), "CaleHeading": lit("2A2A2A", "3A3A3A", ho=0.10), "CaleSide": lit("222222", "3A3A3A", ho=0.0),
 }
 CONTENT_DARK = {   # content surfaces on the dark skin
     "Button": lit("2A2A2A", "505050"), "ButtonPressed": PRESSED, "ButtonInactive": lit("1C1C1C", "343434", ho=0.05, fo=0.8, ro=0.8), "ButtonHighlight": lit("1B3C70", ACC, ho=0.10),
     "List": lit(ACC, ACC, ho=0.0, fo=0.30, ro=0.0), "ListPressed": lit(ACC, ACC, ho=0.0, fo=0.50, ro=0.0),
     "Grid": lit(ACC, ACC, ho=0.0, fo=0.20, ro=0.9), "GridPressed": lit(ACC, ACC, ho=0.0, fo=0.40, ro=1.0),
-    "Input": lit("1E1E1E", "505050", ho=0.0), "InputCharPreview": lit("1E1E1E", ACC, ho=0.0), "Notepad": lit("222222", "3A3A3A", ho=0.0),
+    "Input": lit("202020", "505050", ho=0.0), "InputCharPreview": lit("202020", ACC, ho=0.0), "Notepad": lit("222222", "3A3A3A", ho=0.0),
 }
 CONTENT_LIGHT = {   # content surfaces on the Hybrid skin (light content, dark chrome)
     "Button": lit("F2F2F4", "B4B4B8", hi="FFFFFF", ho=0.8), "ButtonPressed": lit("CFE0FF", ACC, ho=0.0), "ButtonInactive": lit("E8E8EA", "D0D0D4", ho=0.0, fo=0.8, ro=0.8),
@@ -68,6 +74,14 @@ FRAMES = [
     ("QsnFrNotepad", "Notepad"), ("QsnFrSetOptFoc", "SetOptFoc"),
     ("QsnFrKeypadButtonFrNormal", "Key"), ("QsnFrKeypadButtonFrPressed", "KeyPressed"), ("QsnFrKeypadButtonFrInactive", "KeyInactive"),
     ("QsnFrCale", "Cale"), ("QsnFrCaleHeading", "CaleHeading"), ("QsnFrCaleSide", "CaleSide"),
+    ("QsnFrButtonNormalAnswer", "Answer"), ("QsnFrButtonHighlightAnswer", "AnswerHighlight"), ("QsnFrButtonPressedAnswer", "AnswerPressed"), ("QsnFrButtonInactiveAnswer", "AnswerInactive"),
+    ("QsnFrButtonNormalReject", "Reject"), ("QsnFrButtonHighlightReject", "RejectHighlight"), ("QsnFrButtonPressedReject", "RejectPressed"), ("QsnFrButtonInactiveReject", "RejectInactive"),
+    ("QsnFrButtonNormalHold", "Button"), ("QsnFrButtonHighlightHold", "ButtonHighlight"), ("QsnFrButtonPressedHold", "ButtonPressed"), ("QsnFrButtonInactiveHold", "ButtonInactive"),
+    ("QsnFrButtonLatchdown", "ButtonHighlight"), ("QsnFrButtonTpNormal", "Button"), ("QsnFrButtonTpPressed", "ButtonPressed"), ("QsnFrButtonTpInactive", "ButtonInactive"),
+    ("QsnFrNotepadCont", "Notepad"), ("QsnFrCalcPaper", "Paper"),
+    ("QsnFrSetOpt", "SetOpt"), ("QsnFrHome", "Grid"), ("QsnFrHomePressed", "GridPressed"), ("QgnGrafPopupTrans", "Popup"),
+    ("QsnFrCall2Bubble", "Call"), ("QsnFrCall2BubbleFirst", "Call"), ("QsnFrCall2BubbleSecond", "Call"), ("QsnFrCall2Rect", "Call"), ("QsnFrCall3Rect", "Call"),
+    ("QsnFrCall2BubbleFirstDisconn", "CallEnded"), ("QsnFrCall2BubbleSecondDisconn", "CallEnded"), ("QsnFrCall2RectDisconn", "CallEnded"), ("QsnFrCall3RectDisconn", "CallEnded"),
 ]
 
 # bar backgrounds: scalable items, a translucent dark bar with a lighter top edge
@@ -137,7 +151,7 @@ def piece(name, st):
 CENTRES = {"QgnFrSctrlSkButton": "QgnFrSctrlSkButtonCenter", "QgnFrSctrlSkButtonPressed": "QgnFrSctrlSkButtonCenterPressed"}
 CENTRES.update({iid: iid + "Center" for iid in ("QsnFrButtonTb", "QgnFrSctrlButton", "QsnFrList", "QsnFrGrid", "QsnFrInput",
                                                  "QsnFrInputCharPreview", "QsnFrPopup", "QsnFrPopupHeading", "QsnFrNotepad",
-                                                 "QsnFrSetOptFoc", "QsnFrCale", "QsnFrCaleHeading", "QsnFrCaleSide")})
+                                                 "QsnFrSetOptFoc", "QsnFrCale", "QsnFrCaleHeading", "QsnFrCaleSide", "QsnFrCalcPaper", "QsnFrSetOpt")})
 ORDER = ["tl", "tr", "bl", "br", "t", "b", "l", "r", "c"]
 
 
@@ -179,6 +193,72 @@ def singles():
     return out
 
 
+def bar(w, h, r, lx, ly, side, fill, rim):
+    """One part of a three-part bar in a w x h box: side L or R has rounded ends of radius r, M none; lx, ly: the rim's width in x and y."""
+    if side == "M":
+        return rect(0, 0, w, h, rim, 1.0) + rect(0, ly, w, h - 2 * ly, fill, 1.0)
+    def shape(x0, y0, q, col):
+        X = (lambda x: x) if side == "L" else (lambda x: w - x)
+        ry = q * ly / lx
+        return ('<path d="M%g,%g L%g,%g C%g,%g %g,%g %g,%g L%g,%g C%g,%g %g,%g %g,%g L%g,%g Z" fill="#%s"/>\n'
+                % (X(w), y0, X(x0 + q), y0, X(x0 + q * 0.34), y0, X(x0), y0 + ry * 0.34, X(x0), y0 + ry,
+                   X(x0), h - y0 - ry, X(x0), h - y0 - ry * 0.34, X(x0 + q * 0.34), h - y0, X(x0 + q), h - y0, X(w), h - y0, col))
+    return shape(0, 0, r, rim) + shape(lx, ly, r - lx, fill)
+
+
+def bars():
+    """Bars, sliders and arrows: {item: svg}, and the frames of the wait bar's animation. The boxes are the platform's."""
+    out = {"QgnGrafCalcPaper": pic(100, 100, rect(0, 0, 100, 100, "101010", 1.0)),
+           "QsnFrPopupCenterSubmenu": pic(S, S, rect(0, 0, S, S, "202020", 1.0))}
+    for part, side in (("SideL", "L"), ("Center", "M"), ("SideR", "R")):
+        w = 100 if side == "M" else 12.5
+        out["QsnFrCalcDisplay" + part] = pic(w, 100, bar(w, 100, 7.0, 1.4, 3.0, side, "202020", "505050"))
+        out["QgnGrafBarFrame" + part] = pic(8, 20, bar(8, 20, 5.0, 1.0, 1.0, side, "202020", "505050"))
+    for part, side in (("SideL", "L"), ("Middle", "M"), ("SideR", "R")):
+        w = 90 if side == "M" else 16
+        out["QsnFrInputPreview" + part] = pic(w, 40, bar(w, 40, 9.0, 1.2, 1.2, side, "202020", ACC))
+    for kind in ("Candi", "Compose"):                   # the text input's candidate and composing buttons
+        for state, fill, rim in (("", "292929", "505050"), ("Pressed", PRESSED["fill"], PRESSED["rim"])):
+            for part, side in (("SideL", "L"), ("Middle", "M"), ("SideR", "R")):
+                w = 90 if side == "M" else 16
+                out["QsnFrItutButton" + kind + state + part] = pic(w, 40, bar(w, 40, 9.0, 1.2, 1.2, side, fill, rim))
+    for state, st in (("Normal", CHROME["Key"]), ("Pressed", CHROME["KeyPressed"]), ("Inactive", CHROME["KeyInactive"])):
+        out["QsnFrKeypadButton" + state] = pic(40, 40, '<rect x="0.8" y="0.8" width="38.4" height="38.4" rx="5" ry="5" fill="#%s" fill-opacity="%g" stroke="#%s" stroke-width="1.2"/>\n'
+                                               % (st["fill"], st["fo"], st["rim"]))
+    out["QgnFrSctrlButtonCenterPressed"] = pic(S, S, rect(0, 0, S, S, PRESSED["fill"], 1.0))
+    for way in ("Horizontal", "Vertical"):              # behind a tool bar
+        out["QgnGrafBgTouch" + way] = pic(S, S, rect(0, 0, S, S, "181818", 0.9))
+    out["QgnGrafBarProgress"] = pic(100, 6.5, '<rect x="1" y="1" width="98" height="4.5" rx="1.5" ry="1.5" fill="#%s"/>\n' % ACC)
+    out["QgnGrafBarWaitIdle"] = pic(306, 20, rect(4, 5, 298, 10, "2E2E2E", 1.0))
+    wait = []
+    for k in range(7):
+        x = 1 + k * 14.0                                # a lit part that runs along the bar and comes in again at its start
+        b = rect(1, 1, 98, 4.5, "24406E", 1.0) + rect(x, 1, min(28, 99 - x), 4.5, ACC, 1.0)
+        if x + 28 > 99:
+            b += rect(1, 1, x + 28 - 99, 4.5, ACC, 1.0)
+        wait.append(pic(100, 6.5, b))
+    # sliders: the track in the middle of its 32 box, the marker over it
+    def P(ver, x, y): return "%g,%g" % ((y, x) if ver else (x, y))
+    for ver, first, last, name in ((False, "EndLeft", "EndRight", "QgnGrafNslider"), (True, "Top", "Bottom", "QgnGrafNsliderVertical")):
+        lo, hi = (13.5, 18.5) if ver else (18.0, 23.0)
+        mid = (lo + hi) / 2
+        out[name + "Middle"] = pic(32, 32, '<path d="M%s L%s L%s L%s Z" fill="#5A5A5A"/>\n' % (P(ver, 0, lo), P(ver, 32, lo), P(ver, 32, hi), P(ver, 0, hi)))
+        for end, X in ((first, lambda x: x), (last, lambda x: 32 - x)):
+            out[name + end] = pic(32, 32, '<path d="M%s L%s C%s %s %s C%s %s %s L%s Z" fill="#5A5A5A"/>\n' % (
+                P(ver, X(32), lo), P(ver, X(4), lo), P(ver, X(2.4), lo), P(ver, X(1.5), mid - 1.2), P(ver, X(1.5), mid),
+                P(ver, X(1.5), mid + 1.2), P(ver, X(2.4), hi), P(ver, X(4), hi), P(ver, X(32), hi)))
+    out["QgnGrafNsliderTickMajor"] = pic(8, 32, rect(3, 25, 2, 6, "8C8C8C", 1.0))
+    out["QgnGrafNsliderTickMinor"] = pic(8, 32, rect(3, 25, 2, 3.5, "5A5A5A", 1.0))
+    out["QgnGrafNsliderVerticalTickMajor"] = pic(32, 8, rect(25, 3, 6, 2, "8C8C8C", 1.0))
+    out["QgnGrafNsliderVerticalTickMinor"] = pic(32, 8, rect(25, 3, 3.5, 2, "5A5A5A", 1.0))
+    for state, col in (("", "D8D8D8"), ("Selected", ACC)):
+        out["QgnGrafNsliderMarker" + state] = pic(16, 16, '<rect x="0.5" y="6" width="15" height="9" rx="3" ry="3" fill="#%s"/>\n' % col)
+    out["QgnGrafNsliderVerticalMarker"] = pic(32, 18, '<rect x="2" y="2" width="28" height="14" rx="4" ry="4" fill="#D8D8D8"/>\n')
+    for way, d in (("Up", "M6,3 L10.5,9 L1.5,9 Z"), ("Down", "M6,9 L10.5,3 L1.5,3 Z"), ("Left", "M3,6 L9,1.5 L9,10.5 Z"), ("Right", "M9,6 L3,1.5 L3,10.5 Z")):
+        out["QgnGrafScrollArrow" + way] = pic(12, 12, '<path d="%s" fill="#8C8C8C"/>\n' % d)
+    return out, wait
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     nl = chr(10)
@@ -202,7 +282,14 @@ def main():
                 # the separate centre item (DrawFrame(.., frameID, centerID)): a single image, the frame's own centre
                 # piece -- as the default skin defines it; without it the stock centre shows through
                 inc.append("BITMAP IID=%s c16 frames/%s_%s_c.svg SOFTMASK STRETCH" % (CENTRES[iid], mode if fam in content else "chrome", fam.lower()))
-        for iid, text in singles().items():
+        more, wait = bars()
+        lines = ["BMPANIM IID=QgnGrafBarWaitAnim INTERVAL=125 MODE=play"]
+        for k, text in enumerate(wait):
+            fn = "frames/single_qgngrafbarwaitanim_%d.svg" % (k + 1)
+            open(os.path.join(OUT, os.path.basename(fn)), "w", newline=nl).write(text)
+            lines.append(chr(9) + "TIME=125 c16 %s SOFTMASK STRETCH" % fn)
+        inc.append(nl.join(lines + ["END"]))
+        for iid, text in list(singles().items()) + list(more.items()):
             fn = "frames/single_%s.svg" % iid.lower()
             open(os.path.join(OUT, os.path.basename(fn)), "w", newline=nl).write(text)
             inc.append("BITMAP IID=%s c16 %s SOFTMASK STRETCH" % (iid, fn))

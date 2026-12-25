@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny" preserveAspectRatio="none" width="8" height="20" viewBox="0 0 8 20">
+<path d="M0,0 L3,0 C6.3,0 8,1.7 8,5 L8,15 C8,18.3 6.3,20 3,20 L0,20 Z" fill="#505050"/>
+<path d="M0,1 L3,1 C5.64,1 7,2.36 7,5 L7,15 C7,17.64 5.64,19 3,19 L0,19 Z" fill="#202020"/>
+</svg>
