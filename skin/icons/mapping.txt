@@ -3,6 +3,7 @@ E7016B53 phone
 100058C5 messages
 102072D8 newmessage
 101F4CCE contacts
+E7016B57 contacts
 10005901 calendar
 10005903 clock
 102072C3 music
