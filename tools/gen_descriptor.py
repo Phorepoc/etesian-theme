@@ -116,6 +116,8 @@ FOLDERS += ''.join('BITMAP IID=%s c16 indi/full.svg SOFTMASK\n\n' % i for i in (
 # the status pane's signal and battery strength bars (the stock skin's are white slanted wedges): straight Etesian bars
 FOLDERS += ''.join('BITMAP IID=%s c16 indi/%s.svg SOFTMASK\n\n' % (i, f) for i, f in (
     ('QgnIndiSignalStrength', 'signal'), ('QgnIndiBatteryStrength', 'battery')))
+# a call's End button is red: a white sign on it, the stock one is red as well
+FOLDERS += ''.join('BITMAP IID=%s c16 indi/endcall.svg SOFTMASK\n\n' % i for i in ('QgnIndiButtonEndCall', 'QgnIndiButtonEndActiveCall', 'QgnIndiButtonEndAllCalls'))
 FOOTER = '\n' + ''.join([DIM, IDLE, FOLDERS]
     )
 main(sys.argv[1])

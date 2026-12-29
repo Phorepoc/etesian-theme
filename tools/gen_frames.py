@@ -275,7 +275,7 @@ def main():
                 if fn not in done:
                     open(os.path.join(OUT, os.path.basename(fn)), "w", newline=nl).write(svg(piece(p, st)))
                     done.add(fn)
-                lines.append(chr(9) + "c16 %s SOFTMASK%s" % (fn, " STRETCH" if p in ("t", "b", "l", "r", "c") else ""))   # sides and centre stretch to the area (ClearBlack II: Stretch|NBC)
+                lines.append(chr(9) + "c16 %s SOFTMASK STRETCH" % fn)   # every part fills its area: an area for a corner is not always square (the card of a call)
             lines.append("END")
             inc.append(nl.join(lines))
             if iid in CENTRES:
