@@ -20,6 +20,7 @@ E7016B5A calculator
 E7016B5B calendar
 10005907 notes
 00000000 email
+E7016B5C email
 10005951 bluetooth
 10282411 search
 101F4CD5 logs
